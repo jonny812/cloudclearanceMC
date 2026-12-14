@@ -1,0 +1,432 @@
+/* ==========================================================
+   CloudClearance MC - main page (home page and sign in)
+   Layer 0: design foundation (colors, type, buttons)
+   Layer 1: page layout (left: system name, right: sign-in card)
+   Layer 2: sign-in card (tabs, fields, buttons, create account)
+   ========================================================== */
+
+:root {
+  --ink: #0f2742;          /* deep navy */
+  --ink-soft: #1c3b5f;
+  --blue: #1b4b82;
+  --sky: #dceaf8;          /* light cloud blue */
+  --gold: #e0a82e;         /* accent and main buttons */
+  --gold-dark: #c28f1d;
+  --page: #f3f6fa;
+  --paper: #ffffff;
+  --line: #c9d3e0;
+  --text: #16202e;
+  --muted: #53627a;
+  --ok: #1f7a53;
+  --error: #b3261e;
+
+  --font-display: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
+  --font-body: "Public Sans", "Segoe UI", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--page);
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  line-height: 1.12;
+  color: var(--ink);
+}
+
+p { margin: 0; }
+a { color: var(--blue); }
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+[hidden] { display: none !important; }
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 22px;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.btn-gold { color: var(--ink); background: var(--gold); }
+.btn-gold:hover { background: var(--gold-dark); }
+
+.btn-primary,
+.btn-outline {
+  width: 100%;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font: inherit;
+  font-size: 1.02rem;
+  font-weight: 800;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary svg,
+.btn-outline svg { width: 20px; height: 20px; }
+
+.btn-primary { color: #fff; background: var(--ink); border: 0; box-shadow: 0 6px 16px rgba(15, 39, 66, 0.22); }
+.btn-primary:hover { background: var(--ink-soft); }
+
+.btn-outline { color: var(--ink); background: var(--paper); border: 1.5px solid var(--ink); }
+.btn-outline:hover { background: #f1f5fa; }
+
+.link-btn {
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--blue);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.link-btn:hover { color: var(--ink); text-decoration: underline; }
+
+/* ==========================================================
+   Layer 1: page layout (like a social media sign-in page:
+   the system name on the left, the sign-in card on the right)
+   ========================================================== */
+
+.login-page {
+  min-height: 100vh;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  align-items: center;
+  gap: 72px;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 4% 6%, rgba(255, 255, 255, 0.85) 0 110px, transparent 111px),
+    radial-gradient(circle at 11% 4%, rgba(255, 255, 255, 0.7) 0 80px, transparent 81px),
+    radial-gradient(circle at 96% 96%, rgba(255, 255, 255, 0.7) 0 130px, transparent 131px),
+    linear-gradient(160deg, #f3f7fc 0%, var(--sky) 60%, #cfe0f3 100%);
+}
+
+/* Left side: system name */
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.brand-logo svg { width: clamp(48px, 5vw, 64px); height: clamp(48px, 5vw, 64px); flex: none; }
+
+.brand-title {
+  max-width: 22ch;
+  margin: 26px 0 16px;
+  font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.brand-text { max-width: 44ch; font-size: 1.15rem; color: var(--muted); }
+
+.brand-school {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding-top: 18px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  border-top: 3px solid var(--gold);
+  max-width: 44ch;
+}
+
+.brand-school svg { width: 22px; height: 22px; flex: none; color: var(--gold-dark); }
+
+/* ==========================================================
+   Layer 2: sign-in card
+   ========================================================== */
+
+.login-card {
+  position: relative;
+  overflow: hidden;
+  padding: 32px 36px 72px;
+  background: var(--paper);
+  border: 1px solid #e1e8f1;
+  border-top: 6px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(15, 39, 66, 0.16);
+}
+
+.corner { position: absolute; pointer-events: none; }
+
+.corner--bottom {
+  right: 0;
+  bottom: 0;
+  width: 150px;
+  height: 96px;
+  background:
+    linear-gradient(315deg, var(--ink) 0 30%, transparent 30%),
+    linear-gradient(315deg, transparent 0 35%, var(--gold) 35% 40%, transparent 40%);
+}
+
+
+.form-title { font-size: clamp(1.8rem, 3vw, 2.3rem); font-weight: 700; }
+.form-sub { margin: 6px 0 24px; color: var(--muted); }
+
+/* Fields */
+
+.field { margin-bottom: 8px; }
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  height: 52px;
+  padding: 0 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+}
+
+.field input:hover,
+.field select:hover { border-color: #9fb0c6; }
+
+.field input:focus-visible,
+.field select:focus-visible { outline: 3px solid var(--gold); outline-offset: 0; border-color: var(--ink); }
+
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"] { border-color: var(--error); }
+
+/* Input with an icon on the left (and Show/Hide on the right) */
+
+.input-icon { position: relative; }
+
+.input-icon > svg {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  width: 20px;
+  height: 20px;
+  color: var(--muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.input-icon input { padding-left: 46px; }
+.input-icon input[type="password"],
+.input-icon input[data-shown] { padding-right: 76px; }
+.input-icon--plain input { padding-left: 14px; }
+
+.toggle-pw {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--blue);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.toggle-pw:hover { background: var(--page); }
+
+.field-error {
+  min-height: 1.3em;
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--error);
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 4px 0 22px;
+}
+
+.remember { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; }
+.remember input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+
+.notice {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: #fff6dc;
+  border-left: 4px solid var(--gold);
+  border-radius: 6px;
+}
+
+.btn-primary + .notice { margin-top: 16px; margin-bottom: 0; }
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 26px 0 16px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.divider::before,
+.divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+/* Create account view */
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+
+.form-note { margin: 0 0 14px; font-size: 0.9rem; color: var(--muted); }
+
+[data-view="register"] .form-sub { margin-bottom: 18px; }
+[data-view="register"] .field input,
+[data-view="register"] .field select { height: 46px; }
+[data-view="register"] .field-error { min-height: 0; }
+[data-view="register"] .field-error:not(:empty) { margin-top: 3px; }
+[data-view="register"] .field { margin-bottom: 12px; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 960px) {
+  .login-page { grid-template-columns: 1fr; gap: 32px; padding: 32px 20px 48px; max-width: 560px; }
+  .login-brand { text-align: center; }
+  .brand-logo { justify-content: center; }
+  .brand-title { margin: 18px auto 10px; }
+  .brand-text, .brand-school { margin-left: auto; margin-right: auto; }
+  .brand-school { justify-content: center; }
+}
+
+@media (max-width: 560px) {
+  .login-card { padding: 24px 20px 64px; }
+  .field-row { grid-template-columns: 1fr; }
+  .form-row { flex-wrap: wrap; }
+  .brand-text { font-size: 1rem; }
+  .brand-school { font-size: 0.82rem; text-align: left; }
+  .brand-logo { font-size: 1.6rem; gap: 10px; }
+  .brand-logo svg { width: 42px; height: 42px; }
+  .brand-title { font-size: 1.35rem; }
+  .corner--bottom { width: 110px; height: 72px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn-primary, .btn-outline { transition: none; }
+}
+
+/* ==========================================================
+   Balanced sizes: a more compact sign-in card next to the system name
+   ========================================================== */
+
+.login-page { max-width: 1080px; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 64px; }
+
+.brand-title { font-size: clamp(1.6rem, 2.6vw, 2.15rem); }
+
+.login-card { padding: 24px 28px 56px; border-top-width: 5px; border-radius: 16px; }
+
+
+.form-title { font-size: clamp(1.5rem, 2.2vw, 1.8rem); }
+.form-sub { margin: 4px 0 18px; font-size: 0.92rem; }
+
+.field { margin-bottom: 4px; }
+.field label { margin-bottom: 5px; font-size: 0.85rem; }
+.field input,
+.field select { height: 44px; font-size: 0.95rem; border-radius: 8px; }
+.input-icon > svg { width: 18px; height: 18px; left: 12px; }
+.input-icon input { padding-left: 40px; }
+.toggle-pw { font-size: 0.8rem; }
+.field-error { min-height: 1.1em; font-size: 0.8rem; }
+
+.form-row { margin: 2px 0 16px; }
+.remember { font-size: 0.9rem; }
+.remember input { width: 18px; height: 18px; }
+.form-row .link-btn { font-size: 0.9rem; }
+
+.btn-primary,
+.btn-outline { height: 46px; font-size: 0.97rem; border-radius: 8px; }
+.btn-primary svg,
+.btn-outline svg { width: 18px; height: 18px; }
+
+.divider { margin: 18px 0 12px; font-size: 0.85rem; }
+.notice { font-size: 0.85rem; padding: 10px 12px; }
+
+[data-view="register"] .field input,
+[data-view="register"] .field select { height: 42px; }
+[data-view="register"] .field { margin-bottom: 10px; }
+
+.corner--bottom { width: 120px; height: 78px; }
+
+@media (max-width: 960px) {
+  .login-page { grid-template-columns: 1fr; max-width: 480px; gap: 28px; }
+}
+
+/* Student ID number at registration: the batch year (for example 26) sits in front of the 4 digits */
+.id-input { display: flex; align-items: stretch; }
+.id-prefix {
+  display: flex; align-items: center; padding: 0 14px;
+  font-weight: 700; letter-spacing: 0.06em; color: var(--ink);
+  background: var(--sky); border: 1.5px solid var(--line); border-right: 0; border-radius: 8px 0 0 8px;
+}
+.id-prefix[hidden] { display: none; }
+.field .id-input input { border-radius: 0 8px 8px 0; letter-spacing: 0.08em; min-width: 0; }
+.field .id-prefix[hidden] + input { border-radius: 8px; }
+.id-hint { margin: 5px 0 0; font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
+.id-hint strong { color: var(--ink); }
+.id-hint--recommend { padding: 6px 10px; border-radius: 8px; background: #fff7e3; border: 1px solid #f0d58c; color: var(--ink); }
+
+/* Enrollment for the next semester */
+[data-view="enroll"] .form-sub { margin-bottom: 18px; }
+[data-view="enroll"] .field select { height: 46px; }
+.enroll-link { margin: 18px 0 0; padding: 12px 14px; border-radius: 10px; background: #fff7e3; border: 1px solid #f0d58c; color: var(--ink); font-size: 0.92rem; }
+.enroll-link .link-btn { font-weight: 700; }
+.enroll-back { margin: 14px 0 0; text-align: center; }

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Staff page: opens only on the private address (port 8080) -->
+  <script src="staff-only.js?v=28"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudClearance MC | Administration Portal</title>
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Without an administrator session, this goes to the private sign-in page first -->
+  <script src="admin-guard.js?v=28"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css?v=28">
+</head>
+<body>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="app-header">
+    <div class="app-header-left">
+      <button class="icon-btn" type="button" data-sidebar-toggle aria-label="Show or hide the menu" aria-controls="sidebar" aria-expanded="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="app-brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e0a82e"/><path d="M11 21l6 6 12-14" stroke="#0f2742" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <span class="app-name">CloudClearance MC</span>
+          <span class="app-sub">Administration Portal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="user-chip">
+      <span class="avatar" aria-hidden="true" data-me-initial>A</span>
+      <span class="user-meta">
+        <span class="user-name" data-me-name>Administrator</span>
+        <span class="user-dept" data-me-dept>Administrator</span>
+      </span>
+    </div>
+  </header>
+
+  <div class="app-body">
+
+    <!-- ================= LEFT MENU ================= -->
+    <aside class="sidebar" id="sidebar" aria-label="Administrator menu">
+      <p class="sidebar-title">Main menu</p>
+
+      <nav>
+        <ul class="menu">
+          <li>
+            <button class="menu-item is-active" type="button" data-section="dashboard" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span class="menu-label">Dashboard</span>
+            </button>
+          </li>
+          <li>
+            <button class="menu-item" type="button" data-section="students">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="menu-label">Student Records</span>
+            </button>
+          </li>
+          <li>
+            <button class="menu-item" type="button" data-section="clearance">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+              <span class="menu-label">Clearance Management</span>
+            </button>
+          </li>
+          <li>
+            <button class="menu-item" type="button" data-section="payments">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg>
+              <span class="menu-label">Payments &amp; Receipts</span>
+            </button>
+          </li>
+          <li>
+            <button class="menu-item" type="button" data-section="fees">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 2.8 12V4a1.2 1.2 0 0 1 1.2-1.2h8a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+              <span class="menu-label">Fee Management</span>
+            </button>
+          </li>
+          <li>
+            <button class="menu-item" type="button" data-section="audit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+              <span class="menu-label">Audit Trail</span>
+            </button>
+          </li>
+          <li>
+            <button class="menu-item" type="button" data-section="settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+              <span class="menu-label">Settings</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <a class="menu-item logout" href="admin-login.html" data-admin-logout>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+        <span class="menu-label">Logout</span>
+      </a>
+    </aside>
+
+    <!-- ================= MAIN AREA ================= -->
+    <main class="main" id="main">
+
+
+      <!-- Dashboard -->
+      <section class="panel" data-panel="dashboard">
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-sub" data-slot="dash-sub">Welcome back, Administrator.</p>
+
+        <div class="stat-grid">
+          <article class="stat">
+            <span class="stat-icon stat-icon--blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <p class="stat-label">Total students</p>
+            <p class="stat-value" data-stat="students">&mdash;</p>
+          </article>
+          <article class="stat">
+            <span class="stat-icon stat-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <p class="stat-label">Pending requests</p>
+            <p class="stat-value" data-stat="pending">&mdash;</p>
+          </article>
+          <article class="stat">
+            <span class="stat-icon stat-icon--green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg></span>
+            <p class="stat-label">Cleared students</p>
+            <p class="stat-value" data-stat="cleared">&mdash;</p>
+          </article>
+          <article class="stat">
+            <span class="stat-icon stat-icon--red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg></span>
+            <p class="stat-label">Rejected requests</p>
+            <p class="stat-value" data-stat="rejected">&mdash;</p>
+          </article>
+        </div>
+
+        <div class="dash-grid">
+          <section class="card" aria-labelledby="recent-title">
+            <div class="card-head">
+              <h2 id="recent-title">Recent requests</h2>
+              <button class="link-btn" type="button" data-go="clearance">View all</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Student</th>
+                    <th scope="col">Student number</th>
+                    <th scope="col">Purpose</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Date</th>
+                  </tr>
+                </thead>
+                <tbody data-slot="recent-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="dept-title">
+            <div class="card-head">
+              <h2 id="dept-title">Waiting requests by year</h2>
+            </div>
+            <div data-slot="dept-chart"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Student Records -->
+      <section class="panel" data-panel="students" hidden>
+        <h1 class="page-title">Student Records</h1>
+        <p class="page-sub">Search students, check their clearance and payments, open the enrollment period, and manage each student's term and account.</p>
+
+        <!-- Enrollment period: opened by the administrator for the 1st sem or the 2nd sem -->
+        <div class="card card--spaced">
+          <div class="card-head"><h2>Enrollment period</h2><span class="status-pill" data-slot="enroll-state">Closed</span></div>
+          <p class="hint hint--block" data-slot="enroll-note"></p>
+          <p class="enroll-gate" data-slot="enroll-gate" aria-live="polite"></p>
+          <div class="enroll-tools">
+            <div class="field">
+              <label for="enroll-sem">Enrollment for</label>
+              <select class="control" id="enroll-sem">
+                <option value="1" data-label="1st sem (students move up one year)">1st sem (students move up one year)</option>
+                <option value="2" data-label="2nd sem">2nd sem</option>
+              </select>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-gold" type="button" data-action="enroll-open" data-slot="enroll-open">Open enrollment</button>
+              <button class="btn btn-ghost" type="button" data-action="enroll-close" data-slot="enroll-close">Close enrollment</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <label class="sr-only" for="students-search">Search students</label>
+            <input class="control control--grow" id="students-search" type="search" placeholder="Search by name or student number">
+            <label class="sr-only" for="students-year">Year</label>
+            <select class="control" id="students-year">
+              <option value="">Year</option>
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>4th Year</option>
+            </select>
+            <label class="sr-only" for="students-status">Clearance status</label>
+            <select class="control" id="students-status">
+              <option value="">All status</option>
+              <option>Pending</option>
+              <option>Cleared</option>
+              <option>Archived</option>
+              <option value="unfinished">Not finished (semester now)</option>
+            </select>
+          </div>
+          <div class="table-wrap" data-slot="students-table"></div>
+        </div>
+      </section>
+
+      <!-- Clearance Management -->
+      <section class="panel" data-panel="clearance" hidden>
+        <h1 class="page-title">Clearance Management</h1>
+        <p class="page-sub" data-slot="clearance-sub">Review clearance requests and confirm them.</p>
+
+        <!-- View 1: clearance requests (the panel opens here) -->
+        <div data-slot="clearance-main">
+
+        <!-- The administrator sets the date students can start requesting clearance (the semester now only) -->
+        <div class="card card--spaced">
+          <div class="card-head"><h2>Clearance request dates</h2><span class="status-pill" data-slot="school-sem">Semester now</span></div>
+          <p class="hint hint--block" data-slot="req-dates-note"></p>
+          <form class="req-dates" id="req-dates-form" novalidate>
+            <div class="field">
+              <label for="req-date-1">1st sem: students can request from</label>
+              <input class="control" id="req-date-1" type="date">
+              <p class="hint" data-slot="req-date-1-state"></p>
+            </div>
+            <div class="field">
+              <label for="req-date-2">2nd sem: students can request from</label>
+              <input class="control" id="req-date-2" type="date">
+              <p class="hint" data-slot="req-date-2-state"></p>
+            </div>
+            <div class="req-dates-save">
+              <button class="btn btn-gold" type="submit" data-slot="req-dates-btn">Save date</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <div class="tabs" role="group" aria-label="Filter by status" data-tabs="clearance">
+              <button class="tab is-active" type="button" data-tab="pending" aria-pressed="true">Waiting for Dean</button>
+              <button class="tab" type="button" data-tab="signed" aria-pressed="false">Signed</button>
+              <button class="tab" type="button" data-tab="approved" aria-pressed="false">Released</button>
+              <button class="tab" type="button" data-tab="rejected" aria-pressed="false">Unsettled</button>
+              <button class="tab" type="button" data-tab="all" aria-pressed="false">All</button>
+            </div>
+            <label class="sort-label" for="clearance-sem">Semester</label>
+            <select class="control" id="clearance-sem"></select>
+            <label class="sort-label" for="clearance-year">Year level</label>
+            <select class="control" id="clearance-year">
+              <option value="">All years</option>
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>4th Year</option>
+            </select>
+            <label class="sr-only" for="clearance-search">Search requests</label>
+            <input class="control control--grow" id="clearance-search" type="search" placeholder="Search by name or student number">
+          </div>
+          <div class="table-wrap" data-slot="clearance-table"></div>
+        </div>
+        </div>
+
+      </section>
+
+      <!-- Payments & Receipts -->
+      <section class="panel" data-panel="payments" hidden>
+        <h1 class="page-title">Payments &amp; Receipts</h1>
+        <p class="page-sub" data-slot="payments-sub">Check payments and uploaded receipts.</p>
+
+        <!-- View 1: payments table (the panel opens here) -->
+        <div data-slot="payments-main">
+
+
+        <div class="stat-grid stat-grid--three" data-slot="payments-stats"></div>
+
+        <div class="card">
+          <div class="toolbar">
+            <div class="tabs" role="group" aria-label="Filter by status" data-tabs="payments">
+              <button class="tab is-active" type="button" data-tab="pending" aria-pressed="true">Pending</button>
+              <button class="tab" type="button" data-tab="verified" aria-pressed="false">Confirmed</button>
+              <button class="tab" type="button" data-tab="rejected" aria-pressed="false">Unsettled</button>
+              <button class="tab" type="button" data-tab="all" aria-pressed="false">All</button>
+            </div>
+            <label class="sort-label" for="payments-sem">Semester</label>
+            <select class="control" id="payments-sem"></select>
+            <label class="sort-label" for="payments-year">Year level</label>
+            <select class="control" id="payments-year">
+              <option value="">All years</option>
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>4th Year</option>
+            </select>
+          </div>
+          <div class="table-wrap" data-slot="payments-table"></div>
+        </div>
+
+        </div>
+
+        <!-- View 2: receipt editor (filled in by administrator.js) -->
+        <div data-slot="receipt-editor" hidden></div>
+      </section>
+
+      <!-- Fee Management: the administrator sets the settlements every student pays -->
+      <section class="panel" data-panel="fees" hidden>
+        <h1 class="page-title">Fee Management</h1>
+        <p class="page-sub">Set the settlements students pay each semester: the Department, Intrams, Expo and Graduation fees. A fee shows in My Clearance for every student it applies to, in their current term. Every fee must be paid before the student can request clearance.</p>
+
+        <div class="fee-grid">
+          <section class="card" aria-labelledby="fee-add-title">
+            <div class="card-head"><h2 id="fee-add-title">Add a fee</h2></div>
+            <form id="fee-form" novalidate data-slot="fee-form"></form>
+          </section>
+
+          <section class="card" aria-labelledby="fee-sum-title">
+            <div class="card-head"><h2 id="fee-sum-title">Fees per year level</h2></div>
+            <p class="hint hint--block">The total each year level pays in each semester, from the active fees for every student (fees for chosen students are not counted).</p>
+            <div class="table-wrap" data-slot="fee-summary"></div>
+          </section>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Fee list</h2></div>
+          <div class="toolbar">
+            <label class="sort-label" for="fees-sem">Semester</label>
+            <select class="control" id="fees-sem">
+              <option value="">All semesters</option>
+              <option value="1">1st sem</option>
+              <option value="2">2nd sem</option>
+            </select>
+            <label class="sort-label" for="fees-status">Status</label>
+            <select class="control" id="fees-status">
+              <option value="active">Active</option>
+              <option value="removed">Removed</option>
+              <option value="">All</option>
+            </select>
+          </div>
+          <div class="table-wrap" data-slot="fees-table"></div>
+        </div>
+      </section>
+
+      <!-- Audit Trail: every action in the system (read-only). Filled in by administrator.js -->
+      <section class="panel" data-panel="audit" hidden>
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Audit Trail<span class="print-only" data-slot="audit-print-role"></span></h1>
+            <p class="page-sub">Every action in CloudClearance MC: who did it, what they did, and when. The records are saved in the database and cannot be edited or deleted, not even by Clear all records.</p>
+          </div>
+        </div>
+
+        <div class="stat-grid stat-grid--three" data-slot="audit-stats"></div>
+
+        <div class="card">
+          <!-- One tab per role: the administrator, the two signatories (Treasurer and Dean) and the students -->
+          <div class="tabs audit-tabs" role="group" aria-label="Filter by role" data-tabs="audit" data-slot="audit-tabs"></div>
+          <div class="toolbar toolbar--wrap">
+            <input class="control control--grow" id="audit-search" type="search" placeholder="Search by name, Student ID number, action or details" aria-label="Search the audit trail">
+            <select class="control" id="audit-type" aria-label="Category">
+              <option value="">All categories</option>
+              <option value="security">Sign-in and security</option>
+              <option value="account">Accounts</option>
+              <option value="payment">Payments</option>
+              <option value="receipt">Official receipts</option>
+              <option value="request">Clearance requests</option>
+              <option value="certificate">Clearance signing and release</option>
+              <option value="rejection">Returned and rejected</option>
+              <option value="enrollment">Enrollment</option>
+              <option value="settings">Settings and fees</option>
+            </select>
+          </div>
+          <div class="toolbar toolbar--wrap">
+            <label class="sort-label" for="audit-sort">Sort by</label>
+            <select class="control control--fit" id="audit-sort">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="role">Role</option>
+              <option value="person">Done by (A to Z)</option>
+              <option value="category">Category (A to Z)</option>
+              <option value="student">Student (A to Z)</option>
+            </select>
+            <label class="sort-label" for="audit-from">From</label>
+            <input class="control" id="audit-from" type="date">
+            <label class="sort-label" for="audit-to">To</label>
+            <input class="control" id="audit-to" type="date">
+            <button class="btn btn-ghost btn-sm" type="button" data-action="audit-clear">Clear filters</button>
+            <span class="toolbar-spacer"></span>
+            <button class="btn btn-ghost btn-sm" type="button" data-action="audit-csv">Download CSV</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-action="audit-print">Print or save as PDF</button>
+          </div>
+          <p class="mini" data-slot="audit-count"></p>
+          <div class="table-wrap" data-slot="audit-table"></div>
+          <div class="btn-row audit-more" data-slot="audit-more"></div>
+        </div>
+      </section>
+
+      <!-- Settings: two tabs, Profile and Security -->
+      <section class="panel" data-panel="settings" hidden>
+        <h1 class="page-title">Settings</h1>
+        <p class="page-sub">Manage your administrator account and security.</p>
+
+        <div class="settings-tabs" role="tablist" aria-label="Settings">
+          <button class="settings-tab is-active" type="button" role="tab" id="tab-profile" aria-selected="true" aria-controls="settings-profile" data-settings-tab="profile">Profile</button>
+          <button class="settings-tab" type="button" role="tab" id="tab-security" aria-selected="false" aria-controls="settings-security" data-settings-tab="security">Security</button>
+        </div>
+
+        <!-- Profile tab -->
+        <div class="settings-view" id="settings-profile" role="tabpanel" aria-labelledby="tab-profile" data-settings-view="profile">
+          <div class="settings-grid">
+
+            <!-- Account overview -->
+            <section class="card">
+              <div class="card-head"><h2>Account overview</h2></div>
+              <div class="acct-head">
+                <span class="acct-avatar" data-slot="acct-avatar" aria-hidden="true">A</span>
+                <div class="acct-who">
+                  <p class="acct-name" data-slot="acct-name">Administrator</p>
+                  <span class="role-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/></svg>
+                    Administrator · Full access
+                  </span>
+                  <div class="acct-photo-btns">
+                    <label class="btn btn-ghost btn-sm" for="photo-file">Change photo</label>
+                    <input class="sr-only" id="photo-file" type="file" accept="image/*">
+                    <button class="btn btn-danger-ghost btn-sm" type="button" data-action="photo-remove" data-slot="photo-remove" hidden>Remove photo</button>
+                  </div>
+                  <p class="field-error" id="photo-file-error" aria-live="polite"></p>
+                </div>
+              </div>
+              <dl class="acct-details">
+                <div><dt>Employee ID</dt><dd data-slot="acct-id"></dd></div>
+                <div><dt>Office</dt><dd data-slot="acct-office"></dd></div>
+                <div><dt>Account created</dt><dd data-slot="acct-created"></dd></div>
+                <div><dt>Created by</dt><dd data-slot="acct-by"></dd></div>
+                <div><dt>Status</dt><dd><span class="status-pill" data-slot="acct-status">Active</span></dd></div>
+              </dl>
+              <p class="acct-lock">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                Your role can't be changed here. Role changes are made by the system setup and need approval from another administrator.
+              </p>
+            </section>
+
+            <!-- Profile -->
+            <section class="card">
+              <div class="card-head"><h2>Profile</h2></div>
+              <form id="profile-form" novalidate>
+                <div class="field">
+                  <label for="set-name">Full name</label>
+                  <input class="control" id="set-name" type="text" autocomplete="name" aria-describedby="set-name-error">
+                  <p class="field-error" id="set-name-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="set-email">Institutional email</label>
+                  <input class="control" id="set-email" type="email" autocomplete="email" aria-describedby="set-email-hint set-email-error">
+                  <p class="hint" id="set-email-hint">Changing your email asks for your current password and sends a confirmation link.</p>
+                  <p class="field-error" id="set-email-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="set-contact">Contact number</label>
+                  <input class="control" id="set-contact" type="tel" autocomplete="tel" placeholder="+63 9XX XXX XXXX" aria-describedby="set-contact-error">
+                  <p class="field-error" id="set-contact-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="set-recovery">Recovery email</label>
+                  <input class="control" id="set-recovery" type="email" placeholder="A personal email for account recovery" aria-describedby="set-recovery-error">
+                  <p class="field-error" id="set-recovery-error" aria-live="polite"></p>
+                </div>
+                <button class="btn btn-gold" type="submit">Save profile</button>
+              </form>
+            </section>
+          </div>
+
+          <!-- Notifications & preferences (below Account overview and Profile) -->
+          <section class="card prefs-card">
+            <div class="card-head"><h2>Notifications &amp; preferences</h2></div>
+            <form id="prefs-form" class="prefs-grid" novalidate>
+              <fieldset class="prefs-group">
+                <legend>Email me when</legend>
+                <label class="check-row"><input type="checkbox" id="pref-request"> A new clearance request is submitted</label>
+                <label class="check-row"><input type="checkbox" id="pref-receipt"> A student uploads a payment receipt</label>
+                <label class="check-row"><input type="checkbox" id="pref-device"> Someone signs in to my account from a new device</label>
+              </fieldset>
+              <div>
+                <div class="field">
+                  <label for="pref-logout">Auto-logout when idle</label>
+                  <select class="control" id="pref-logout" aria-describedby="pref-logout-hint">
+                    <option value="never">Never</option>
+                    <option value="5">After 5 minutes</option>
+                    <option value="15">After 15 minutes</option>
+                    <option value="30">After 30 minutes</option>
+                  </select>
+                  <p class="hint" id="pref-logout-hint">Recommended for shared office computers.</p>
+                </div>
+                <div class="field">
+                  <label for="pref-theme">Theme</label>
+                  <select class="control" id="pref-theme">
+                    <option value="light">Light</option>
+                    <option value="dark" disabled>Dark (coming later)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="prefs-actions">
+                <button class="btn btn-gold" type="submit">Save preferences</button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- Security tab: Change password only -->
+        <div class="settings-view" id="settings-security" role="tabpanel" aria-labelledby="tab-security" data-settings-view="security" hidden>
+          <div class="settings-grid">
+            <section class="card">
+              <div class="card-head card-head--stack">
+                <h2>Change password</h2>
+                <p class="mini" data-slot="pw-changed"></p>
+              </div>
+              <form id="password-form" novalidate>
+                <div class="field">
+                  <label for="pw-current">Current password</label>
+                  <input class="control" id="pw-current" type="password" autocomplete="current-password" aria-describedby="pw-current-error">
+                  <p class="field-error" id="pw-current-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="pw-new">New password</label>
+                  <input class="control" id="pw-new" type="password" autocomplete="new-password" aria-describedby="pw-strength-label pw-new-error">
+                  <div class="pw-meter" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                  <p class="pw-strength" id="pw-strength-label" data-slot="pw-strength"></p>
+                  <ul class="pw-rules" data-slot="pw-rules">
+                    <li data-rule="length">At least 8 characters</li>
+                    <li data-rule="case">Upper and lower case letters</li>
+                    <li data-rule="number">At least one number or symbol</li>
+                    <li data-rule="different">Different from your current password</li>
+                  </ul>
+                  <p class="field-error" id="pw-new-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="pw-confirm">Confirm new password</label>
+                  <input class="control" id="pw-confirm" type="password" autocomplete="new-password" aria-describedby="pw-confirm-error">
+                  <p class="field-error" id="pw-confirm-error" aria-live="polite"></p>
+                </div>
+                <button class="btn btn-gold" type="submit">Change password</button>
+                <p class="notice" data-slot="pw-notice" hidden>Your password was changed. Use the new password the next time you sign in to the admin panel.</p>
+              </form>
+            </section>
+
+            <!-- Clear all records (moved here from the top of every page) -->
+            <section class="card">
+              <div class="card-head"><h2>Clear all records</h2></div>
+              <p class="mini">Removes all students, payments, receipts, clearance requests and notifications. Your account, the Treasurer and Dean accounts, the fees and the Audit Trail are kept. This cannot be undone.</p>
+              <button class="btn btn-danger-ghost" type="button" data-action="start-real-data">Clear all records</button>
+            </section>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="nav-scrim" data-nav-scrim hidden></div>
+
+  <!-- Pop-up window for details and reasons -->
+  <dialog class="modal-dialog" id="modal" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 id="modal-title"></h2>
+      <button class="icon-btn" type="button" data-action="close-modal" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot" id="modal-foot"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="admin-data.js?v=28"></script>
+  <script src="administrator.js?v=28"></script>
+</body>
+</html>

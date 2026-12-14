@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudClearance MC | Student Sign in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=28">
+</head>
+<body>
+
+  <main class="login-page">
+
+    <!-- Left side: the name of the system -->
+    <section class="login-brand" aria-label="About CloudClearance MC">
+      <div class="brand-logo">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e0a82e"/><path d="M11 21l6 6 12-14" stroke="#0f2742" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>CloudClearance MC</span>
+      </div>
+      <h1 class="brand-title">Cloud-Based Online Clearance and Inter-Departmental Tracking System</h1>
+      <p class="brand-text">Request, track and finish your clearance with every office of Mabini Colleges, Inc., anytime and anywhere.</p>
+      <p class="brand-school">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        Mabini Colleges, Inc. &middot; College of Computer Studies &middot; Daet, Camarines Norte
+      </p>
+    </section>
+
+    <!-- Right side: student Register (first time only) or student Sign in -->
+    <section class="login-card" id="signin" aria-label="Sign in">
+      <span class="corner corner--bottom" aria-hidden="true"></span>
+
+      <!-- View 1: sign in -->
+      <div data-view="login">
+        <h2 class="form-title">Welcome back!</h2>
+        <p class="form-sub">Sign in with your Student ID number to follow your clearance.</p>
+
+        <form data-login-form novalidate>
+          <div class="field">
+            <label for="user-id">Student ID number</label>
+            <div class="input-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+              <input id="user-id" name="user-id" type="text" inputmode="numeric" maxlength="6" autocomplete="username" placeholder="Example: 260001" data-pattern="student-number" aria-describedby="user-id-error" data-required="Enter your Student ID number.">
+            </div>
+            <p class="field-error" id="user-id-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" aria-describedby="password-error" data-required="Enter your password.">
+              <button class="toggle-pw" type="button" data-toggle-password="password" aria-pressed="false">Show</button>
+            </div>
+            <p class="field-error" id="password-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-row">
+            <label class="remember">
+              <input type="checkbox" name="remember">
+              Remember me
+            </label>
+            <button class="link-btn" type="button" data-forgot>Forgot password?</button>
+          </div>
+
+          <p class="notice" data-forgot-notice hidden>Forgot your password? Ask the College of Computer Studies office (Registrar or IT/MIS) to reset it for you.</p>
+
+          <button class="btn-primary" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>
+            Sign in
+          </button>
+          <p class="notice" data-notice hidden>Signing you in&hellip;</p>
+        </form>
+        <p class="enroll-back">New student? <button class="link-btn" type="button" data-show-register>Register your account</button></p>
+        <p class="enroll-link" data-enroll-link hidden>Enrollment is open. <button class="link-btn" type="button" data-show-enroll>Enroll for the next semester</button></p>
+
+      </div>
+
+      <!-- View 2: register a student account (shown only the first time) -->
+      <div data-view="register" hidden>
+        <h2 class="form-title">Register your Student Account</h2>
+        <p class="form-sub">Fill in your personal information and your Student ID number.</p>
+
+        <form data-register-form novalidate>
+          <div class="field">
+            <label for="reg-name">Full name</label>
+            <input id="reg-name" name="full-name" type="text" autocomplete="name" placeholder="Your full name" aria-describedby="reg-name-error" data-required="Enter your full name.">
+            <p class="field-error" id="reg-name-error" aria-live="polite"></p>
+          </div>
+
+          <!-- Year level and Contact No. side by side. The Department (BSCS) is set by the system
+               and shows in Profile & Settings. -->
+          <div class="field-row">
+            <div class="field">
+              <label for="reg-year">Year level</label>
+              <select id="reg-year" name="year-level" aria-describedby="reg-year-error" data-required="Select your year level.">
+                <option value="">Select one</option>
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+              </select>
+              <p class="field-error" id="reg-year-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="reg-contact">Contact No.</label>
+              <input id="reg-contact" name="contact" type="tel" inputmode="numeric" maxlength="11" autocomplete="tel" placeholder="09XXXXXXXXX" aria-describedby="reg-contact-error" data-required="Enter your Contact No.">
+              <p class="field-error" id="reg-contact-error" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <!-- Student ID number (typed by the student). 1st Year: the batch year (for example 26 in 2026)
+               is already in the field, and the student types the other 4 digits. While the 1st sem
+               enrollment is open, the system recommends the next free number. 2nd to 4th Year: the
+               whole 6-digit number. -->
+          <div class="field">
+            <label for="reg-id">Student ID number</label>
+            <div class="id-input">
+              <span class="id-prefix" data-id-prefix aria-hidden="true">26</span>
+              <input id="reg-id" name="student-id" type="text" inputmode="numeric" maxlength="4" autocomplete="off" spellcheck="false" placeholder="____" aria-describedby="reg-id-hint reg-id-error" data-required="Type your Student ID number.">
+            </div>
+            <p class="id-hint" id="reg-id-hint" data-id-hint></p>
+            <p class="field-error" id="reg-id-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="reg-password">Password</label>
+              <div class="input-icon input-icon--plain">
+                <input id="reg-password" name="new-password" type="password" autocomplete="new-password" aria-describedby="reg-password-error" data-required="Create a password." data-minlength="8">
+                <button class="toggle-pw" type="button" data-toggle-password="reg-password" aria-pressed="false">Show</button>
+              </div>
+              <p class="field-error" id="reg-password-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="reg-confirm">Confirm password</label>
+              <input id="reg-confirm" name="confirm-password" type="password" autocomplete="new-password" aria-describedby="reg-confirm-error" data-required="Confirm your password." data-match="reg-password">
+              <p class="field-error" id="reg-confirm-error" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <button class="btn-primary" type="submit">Registered Account</button>
+          <p class="notice" data-notice hidden>Saving your account&hellip;</p>
+          <p class="enroll-back">Already have an account? <button class="link-btn" type="button" data-show-signin>Sign in</button></p>
+        </form>
+      </div>
+
+      <!-- ================= ENROLL FOR THE NEXT SEMESTER =================
+           Opens after "Proceed to enrollment" on the student dashboard, or from the link on Sign in.
+           The student types their Student ID number, the year level with semester they enroll in,
+           and their password. Only the student's next term is accepted. -->
+      <div data-view="enroll" hidden>
+        <h2 class="form-title">Enroll for the next semester</h2>
+        <p class="form-sub" data-enroll-sub>Type your Student ID number, choose the year level and semester you are enrolling in, then your password.</p>
+
+        <form data-enroll-form novalidate>
+          <div class="field">
+            <label for="enr-id">Student ID number</label>
+            <input id="enr-id" name="enroll-id" type="text" inputmode="numeric" maxlength="6" autocomplete="username" placeholder="Example: 260001" data-pattern="student-number" aria-describedby="enr-id-error" data-required="Enter your Student ID number.">
+            <p class="field-error" id="enr-id-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="enr-term">Year level and semester</label>
+            <select id="enr-term" name="enroll-term" aria-describedby="enr-term-error" data-required="Select the year level and semester you are enrolling in.">
+              <option value="">Select year level and semester</option>
+              <option value="1">1st Year · 1st sem</option>
+              <option value="2">1st Year · 2nd sem</option>
+              <option value="3">2nd Year · 1st sem</option>
+              <option value="4">2nd Year · 2nd sem</option>
+              <option value="5">3rd Year · 1st sem</option>
+              <option value="6">3rd Year · 2nd sem</option>
+              <option value="7">4th Year · 1st sem</option>
+              <option value="8">4th Year · 2nd sem</option>
+            </select>
+            <p class="field-error" id="enr-term-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="enr-password">Password</label>
+            <div class="input-icon input-icon--plain">
+              <input id="enr-password" name="enroll-password" type="password" autocomplete="current-password" placeholder="Enter your password" aria-describedby="enr-password-error" data-required="Enter your password.">
+              <button class="toggle-pw" type="button" data-toggle-password="enr-password" aria-pressed="false">Show</button>
+            </div>
+            <p class="field-error" id="enr-password-error" aria-live="polite"></p>
+          </div>
+
+          <button class="btn-primary" type="submit">Enroll</button>
+          <p class="notice" data-notice hidden>Enrolled.</p>
+          <p class="enroll-back"><button class="link-btn" type="button" data-show-login>Back to Sign in</button></p>
+        </form>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="admin-data.js?v=28"></script>
+  <script src="designscript.js?v=28"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+/* ==========================================================
+   CloudClearance MC - Private administrator sign in
+   (admin-login.html). Not linked from the student pages.
+   ========================================================== */
+
+:root {
+  --ink: #0f2742;
+  --ink-soft: #1c3b5f;
+  --gold: #e0a82e;
+  --gold-dark: #c28f1d;
+  --page: #f3f6fa;
+  --paper: #ffffff;
+  --line: #c9d3e0;
+  --text: #16202e;
+  --muted: #53627a;
+  --red: #b3261e;
+  --font-display: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
+  --font-body: "Public Sans", "Segoe UI", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--page);
+}
+
+.admin-gate { min-height: 100vh; display: grid; place-items: center; padding: 32px 16px; }
+
+/* The card: navy restricted-area side and the sign-in form */
+
+.gate-card {
+  width: 100%;
+  max-width: 860px;
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(15, 39, 66, 0.12);
+}
+
+.gate-side { display: flex; flex-direction: column; padding: 36px 32px; color: #fff; background: var(--ink); }
+.gate-logo { width: 48px; height: 48px; margin-bottom: 20px; }
+.gate-side-title { margin: 0; font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+.gate-side-sub { margin: 6px 0 0; color: rgba(255, 255, 255, 0.75); }
+.gate-side-school { margin: auto 0 0; padding-top: 32px; font-size: 0.85rem; color: rgba(255, 255, 255, 0.6); }
+
+.gate-main { padding: 40px 40px 32px; }
+.gate-title { margin: 0 0 20px; font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; color: var(--ink); }
+
+.gate-field { margin-bottom: 16px; }
+.gate-field label { display: block; margin-bottom: 6px; font-weight: 600; color: var(--ink); }
+.gate-field input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+}
+.gate-field input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(224, 168, 46, 0.3); }
+.gate-field input[aria-invalid="true"] { border-color: var(--red); }
+
+.gate-pw { position: relative; }
+.gate-pw input { padding-right: 72px; }
+.gate-show {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.gate-show:focus-visible { outline: 3px solid var(--gold); }
+
+.gate-error { min-height: 1.2em; margin: 4px 0 0; font-size: 0.85rem; color: var(--red); }
+.gate-alert { margin: 0 0 14px; padding: 10px 12px; font-size: 0.9rem; color: var(--red); background: #fbe6e4; border-radius: 8px; }
+
+.gate-btn {
+  width: 100%;
+  height: 50px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--gold);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.gate-btn:hover { background: var(--gold-dark); }
+.gate-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.gate-hint { margin: 0 0 16px; padding: 10px 12px; font-size: 0.82rem; color: var(--muted); background: #fff6dc; border-radius: 8px; }
+.gate-hint strong { color: var(--ink); word-break: break-all; }
+
+/* 403 Access denied */
+
+.gate-denied {
+  width: 100%;
+  max-width: 520px;
+  padding: 48px 32px;
+  text-align: center;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(15, 39, 66, 0.12);
+}
+.gate-lock { width: 64px; height: 64px; display: inline-grid; place-items: center; margin-bottom: 16px; color: var(--red); background: #fbe6e4; border-radius: 50%; }
+.gate-lock svg { width: 28px; height: 28px; }
+.gate-denied-title { margin: 0 0 8px; font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; color: var(--ink); }
+.gate-denied-text { margin: 0 0 20px; color: var(--muted); }
+.gate-link { font: inherit; font-weight: 700; color: var(--ink-soft); text-decoration: underline; background: none; border: 0; cursor: pointer; }
+
+[hidden] { display: none !important; }
+
+@media (max-width: 720px) {
+  .gate-card { grid-template-columns: 1fr; }
+  .gate-side { padding: 24px; }
+  .gate-side-school { margin-top: 12px; padding-top: 0; }
+  .gate-main { padding: 28px 24px 24px; }
+}

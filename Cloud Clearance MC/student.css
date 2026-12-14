@@ -1,0 +1,411 @@
+/* ==========================================================
+   CloudClearance MC - Student portal (extra styles)
+   The shared layout, cards, tables and buttons come from admin.css.
+   ========================================================== */
+
+/* Semester and clearance request date message */
+
+.period-note {
+  max-width: 1240px;
+  margin-bottom: 20px;
+  padding: 10px 14px;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.period-note--open { color: #14583a; background: #e1f3ea; }
+.period-note--closed { color: #8f1d17; background: #fbe6e4; }
+
+/* A badge inside a summary card */
+
+.stat-value--badge { font-size: 1rem; padding-top: 8px; }
+.stat-value--badge .badge { font-size: 1rem; padding: 4px 14px; }
+
+/* Progress bar and office steps */
+
+.progress {
+  height: 14px;
+  background: var(--page);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill { display: block; height: 100%; background: var(--green); border-radius: 999px; }
+
+.steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+
+.step {
+  display: grid;
+  grid-template-columns: 14px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--page);
+  border-radius: 10px;
+}
+
+.step-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
+.step--approved .step-dot { background: var(--green); }
+.step--pending .step-dot { background: var(--gold); }
+.step--rejected .step-dot { background: var(--red); }
+.step-name { font-weight: 600; color: var(--ink); }
+
+
+/* Forms */
+
+.field--narrow { max-width: 360px; }
+.field--full { grid-column: 1 / -1; }
+.control--file { padding: 8px 10px; height: auto; }
+
+/* Balanced tables */
+
+.table-items { table-layout: fixed; min-width: 760px; }
+.table-items th:nth-child(1), .table-items td:nth-child(1) { width: 18%; }
+.table-items th:nth-child(2), .table-items td:nth-child(2) { width: 12%; }
+.table-items th:nth-child(3), .table-items td:nth-child(3) { width: 28%; }
+.table-items th:nth-child(4), .table-items td:nth-child(4) { width: 16%; }
+.table-items th:nth-child(5), .table-items td:nth-child(5) { width: 13%; white-space: nowrap; }
+.table-items th:nth-child(6), .table-items td:nth-child(6) { width: 13%; }
+
+.table-receipts { table-layout: fixed; min-width: 900px; }
+.table-receipts th, .table-receipts td { padding-left: 8px; padding-right: 8px; }
+.table-receipts th:nth-child(1), .table-receipts td:nth-child(1) { width: 17%; white-space: nowrap; }
+.table-receipts th:nth-child(2), .table-receipts td:nth-child(2) { width: 11%; }
+.table-receipts th:nth-child(3), .table-receipts td:nth-child(3) { width: 15%; }
+.table-receipts th:nth-child(4), .table-receipts td:nth-child(4) { width: 11%; white-space: nowrap; }
+.table-receipts th:nth-child(5), .table-receipts td:nth-child(5) { width: 12%; white-space: nowrap; }
+.table-receipts th:nth-child(6), .table-receipts td:nth-child(6) { width: 18%; }
+.table-receipts th:nth-child(7), .table-receipts td:nth-child(7) { width: 16%; }
+.table-receipts td .sub { margin-top: 4px; }
+
+/* Certificate */
+
+.cert-ready {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.cert-ready h2 { font-family: var(--font-display); font-size: 1.2rem; color: var(--green); margin-bottom: 4px; }
+
+.certificate {
+  padding: 24px;
+  text-align: center;
+  border: 3px double var(--gold);
+  border-radius: 10px;
+}
+
+.certificate p { margin: 6px 0; }
+.cert-school { font-size: 0.9rem; color: var(--muted); }
+.cert-title { margin: 8px 0 14px; font-family: var(--font-display); font-size: 1.6rem; color: var(--ink); }
+.cert-name { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--ink); }
+.cert-offices { list-style: none; margin: 14px 0; padding: 0; font-size: 0.9rem; color: var(--muted); }
+.cert-ref { margin-top: 14px; }
+
+/* Printing only the certificate */
+
+@media print {
+  body.print-certificate .app-header,
+  body.print-certificate .app-body,
+  body.print-certificate .nav-scrim,
+  body.print-certificate .toast,
+  body.print-certificate .modal-head,
+  body.print-certificate .modal-foot { display: none !important; }
+
+  body.print-certificate .modal-dialog {
+    position: static;
+    width: 100%;
+    max-height: none;
+    box-shadow: none;
+  }
+
+  body.print-certificate .modal-body { max-height: none; overflow: visible; }
+  body.print-certificate .modal-dialog::backdrop { background: transparent; }
+}
+
+@media (max-width: 700px) {
+  .step { grid-template-columns: 14px 1fr; }
+  .step .badge { grid-column: 2; justify-self: start; }
+}
+
+[data-slot="request-info"] { margin-bottom: 12px; }
+
+/* Payment sent: the new reference no. */
+
+.pay-sent {
+  margin-bottom: 18px;
+  padding: 20px;
+  text-align: center;
+  background: #e1f3ea;
+  border-radius: 10px;
+}
+
+.pay-sent-label { font-size: 0.85rem; font-weight: 600; color: var(--green); }
+.pay-sent-ref { margin: 4px 0; font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; letter-spacing: 0.06em; color: var(--ink); word-break: break-all; }
+.pay-sent-amount { font-weight: 700; color: var(--ink); }
+
+/* Order details total and the "waiting for payment" window */
+
+.order-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 4px 0 12px;
+  padding: 14px 16px;
+  background: var(--page);
+  border-radius: 10px;
+}
+
+.order-total span { font-weight: 600; color: var(--muted); }
+.order-total strong { font-family: var(--font-display); font-size: 1.6rem; color: var(--ink); }
+
+.spinner {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--line);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.5s; } }
+
+/* My Clearance: what is needed before requesting */
+
+.ready-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ready-list li { position: relative; padding-left: 30px; color: var(--ink); }
+.ready-list li::before {
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #fff;
+  border-radius: 50%;
+}
+.ready-list li.is-ok::before { content: "\2713"; background: var(--green); }
+.ready-list li.is-missing::before { content: "!"; background: var(--gold); color: var(--ink); }
+.ready-list li.is-missing { color: var(--muted); }
+.ready-list li.is-info::before { content: "i"; background: var(--blue); }
+
+/* My Clearance: requests table */
+
+.table-myclearance { table-layout: fixed; min-width: 640px; }
+.table-myclearance th, .table-myclearance td { padding-left: 8px; padding-right: 8px; }
+.table-myclearance th:nth-child(1), .table-myclearance td:nth-child(1) { width: 22%; }
+.table-myclearance th:nth-child(2), .table-myclearance td:nth-child(2) { width: 16%; white-space: nowrap; }
+.table-myclearance th:nth-child(3), .table-myclearance td:nth-child(3) { width: 18%; }
+.table-myclearance th:nth-child(4), .table-myclearance td:nth-child(4) { width: 22%; }
+.table-myclearance th:nth-child(5), .table-myclearance td:nth-child(5) { width: 22%; }
+
+.badge--waiting-for-confirmation, .badge--receipt-requested, .badge--waiting-for-the-dean { color: #7a5200; background: #fbf0d6; }
+.badge--signed-by-the-dean { color: #1b4b82; background: #e6eef8; }
+.badge--clearance-confirmed, .badge--done { color: #14583a; background: #e1f3ea; }
+.badge--returned { color: #8f1d17; background: #fbe6e4; }
+
+/* Payments: note banner */
+
+.sandbox-note {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: #fff6dc;
+  border-left: 4px solid var(--gold);
+  border-radius: 6px;
+}
+
+/* Payments: step indicator (Review, Method, Processing, Done) */
+
+.pay-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+}
+
+.pay-steps li { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 600; color: var(--muted); }
+
+.pay-steps span {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 50%;
+}
+
+.pay-steps li.is-done span { color: var(--ink); background: var(--gold); border-color: var(--gold); }
+.pay-steps li.is-current { color: var(--ink); }
+.pay-steps li.is-current span { color: #fff; background: var(--ink); border-color: var(--ink); }
+
+/* Payments: choosing a method */
+
+.method-list { margin: 0 0 16px; padding: 0; border: 0; }
+.method-list legend { margin-bottom: 8px; font-weight: 700; color: var(--ink); }
+.method-list [data-slot="method-list"] { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+.method-option {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 14px 14px 14px 42px;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.method-option input { position: absolute; left: 14px; top: 16px; width: 18px; height: 18px; accent-color: var(--ink); }
+.method-option:has(input:checked) { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(15, 39, 66, 0.12); }
+.method-option:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
+.method-name { font-weight: 700; color: var(--ink); }
+.method-kind { font-size: 0.82rem; color: var(--muted); }
+
+.pay-safe { margin: 0 0 12px; font-size: 0.85rem; color: var(--muted); }
+
+/* Payments: processing and result */
+
+.pay-center { padding: 8px 0 12px; text-align: center; }
+.pay-center h3 { margin: 6px 0 6px; font-family: var(--font-display); font-size: 1.3rem; color: var(--ink); }
+.pay-center p { max-width: 560px; margin: 0 auto 8px; }
+.pay-center .pay-sent { max-width: 420px; margin: 14px auto 6px; }
+
+.spinner--lg { display: block; width: 44px; height: 44px; margin: 6px auto 10px; border-width: 4px; }
+
+.pay-warn { padding: 10px 14px; color: #7a5200; background: #fbf0d6; border-radius: 8px; }
+
+.pay-icon { width: 56px; height: 56px; display: grid; place-items: center; margin: 4px auto 6px; color: #fff; border-radius: 50%; }
+.pay-icon svg { width: 30px; height: 30px; }
+.pay-icon--ok { background: var(--green); }
+.pay-icon--no { background: var(--red); }
+.pay-icon--wait { color: var(--ink); background: var(--gold); }
+
+.form-actions--center { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+@media (max-width: 720px) {
+  .method-list [data-slot="method-list"] { grid-template-columns: 1fr; }
+  .pay-steps li { flex-direction: column; text-align: center; font-size: 0.75rem; }
+}
+[data-pay-step="method"] .form-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Payments: the settlements paid for (one row each, with + Add item) */
+
+.pay-items { padding: 16px; background: var(--page); border: 1px solid var(--line); border-radius: 10px; }
+.pay-items-label { margin: 0 0 2px; font-weight: 700; color: var(--ink); }
+.pay-items .hint { margin: 0 0 12px; }
+.pay-items-head,
+.pay-item-row { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 10px; align-items: center; }
+.pay-items-head { margin-bottom: 6px; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+.pay-item-row { margin-bottom: 10px; }
+.pay-item-row .control { background: var(--paper); }
+.details .details-wide { grid-column: 1 / -1; }
+
+/* My Clearance: settlements list */
+
+.table-settlements { table-layout: fixed; min-width: 720px; }
+.table-settlements th, .table-settlements td { padding-left: 8px; padding-right: 8px; }
+.table-settlements th:nth-child(1), .table-settlements td:nth-child(1) { width: 31%; }
+.table-settlements th:nth-child(2), .table-settlements td:nth-child(2),
+.table-settlements th:nth-child(3), .table-settlements td:nth-child(3),
+.table-settlements th:nth-child(4), .table-settlements td:nth-child(4) { width: 15%; }
+.table-settlements th:nth-child(5), .table-settlements td:nth-child(5) { width: 24%; }
+
+/* My settlements: year level and the semester dropdown */
+
+.card-year { margin: 2px 0 0; font-size: 0.92rem; font-weight: 600; color: var(--muted); }
+.sem-pick { display: flex; align-items: center; gap: 10px; }
+.sem-pick label { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+.sem-pick .control { width: auto; min-width: 230px; }
+
+/* Enrollment banner on the dashboard */
+
+.enroll-banner {
+  max-width: 1240px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  background: #eef3fa;
+  border: 1px solid #cfdcec;
+  border-left: 4px solid var(--blue);
+  border-radius: 10px;
+}
+.enroll-banner--open { background: #e1f3ea; border-color: #b9e0cb; border-left-color: var(--green); }
+.enroll-title { margin: 0; font-weight: 700; color: var(--ink); }
+.enroll-text { margin: 2px 0 0; color: var(--muted); }
+.lock-note { margin: 0 0 12px; }
+.sem-row { margin: 0 0 14px; }
+.lock-list { margin: 0 0 4px; padding-left: 20px; }
+.lock-list li { margin-bottom: 4px; }
+.table-settlements .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.table-settlements tfoot th { padding-top: 12px; color: var(--ink); border-top: 2px solid var(--ink); }
+
+.badge--paid { color: #14583a; background: #e1f3ea; }
+.badge--partially-paid { color: #7a5200; background: #fbf0d6; }
+.badge--unpaid { color: #8f1d17; background: #fbe6e4; }
+
+@media (max-width: 560px) {
+  .pay-items-head { display: none; }
+  .pay-item-row { grid-template-columns: minmax(0, 1fr) 90px; }
+}
+
+/* Dashboard: three equal summary cards and two equal columns */
+
+.stat-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stat-grid--3 .stat { display: flex; flex-direction: column; min-height: 150px; }
+.stat-grid--3 .stat-value { font-size: 1.75rem; }
+.stat-sub { margin: auto 0 0; padding-top: 10px; font-size: 0.85rem; color: var(--muted); }
+
+.dash-grid--even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dash-grid--even .card { display: flex; flex-direction: column; }
+
+/* Fee status: one row per fee, Cleared or Unsettled */
+
+.fee-status { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.fee-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--page);
+  border-radius: 10px;
+}
+.fee-name { font-weight: 600; color: var(--ink); }
+.fee-name .sub { display: block; font-size: 0.82rem; font-weight: 400; color: var(--muted); }
+
+.dash-next { margin-top: auto; padding-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.dash-next-text { margin: 0; flex: 1 1 220px; color: var(--text); }
+
+.badge--cleared { color: #14583a; background: #e1f3ea; }
+
+/* My settlements: fee status chips above the table */
+
+.fee-chips { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.fee-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 8px 6px 12px; font-weight: 600; color: var(--ink); background: var(--page); border-radius: 999px; }
+
+@media (max-width: 1000px) {
+  .stat-grid--3 { grid-template-columns: 1fr; }
+  .stat-grid--3 .stat { min-height: 0; }
+  .dash-grid--even { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Staff page: opens only on the private address (port 8080) -->
+  <script src="staff-only.js?v=28"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>CloudClearance MC | Administrator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin-login.css?v=28">
+</head>
+<body>
+
+  <main class="admin-gate">
+
+    <!-- View 1: the private administrator sign-in -->
+    <section class="gate-card" data-gate-view="login" aria-labelledby="gate-title">
+
+      <!-- Left: restricted area -->
+      <div class="gate-side">
+        <svg class="gate-logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e0a82e"/><path d="M11 21l6 6 12-14" stroke="#0f2742" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="gate-side-title">Administrator access only</p>
+        <p class="gate-side-sub">Restricted area</p>
+        <p class="gate-side-school">CloudClearance MC &middot; Mabini Colleges, Inc.</p>
+      </div>
+
+      <div class="gate-main">
+        <!-- Register: shown only the first time, before the administrator account exists -->
+        <div data-gate-step="register" hidden>
+          <h1 class="gate-title" id="gate-title">Register the administrator account</h1>
+          <form data-gate-register novalidate>
+            <div class="gate-field">
+              <label for="reg-name">Full name</label>
+              <input id="reg-name" type="text" autocomplete="name" spellcheck="false" aria-describedby="reg-name-error">
+              <p class="gate-error" id="reg-name-error" aria-live="polite"></p>
+            </div>
+            <div class="gate-field">
+              <label for="reg-email">Institutional email</label>
+              <input id="reg-email" type="email" autocomplete="username" spellcheck="false" placeholder="name@mabinicolleges.edu.ph" aria-describedby="reg-email-error">
+              <p class="gate-error" id="reg-email-error" aria-live="polite"></p>
+            </div>
+            <div class="gate-field">
+              <label for="reg-empid">Employee ID number</label>
+              <input id="reg-empid" type="text" spellcheck="false" aria-describedby="reg-empid-error">
+              <p class="gate-error" id="reg-empid-error" aria-live="polite"></p>
+            </div>
+            <div class="gate-field">
+              <label for="reg-password">Create password</label>
+              <div class="gate-pw">
+                <input id="reg-password" type="password" autocomplete="new-password" aria-describedby="reg-password-error">
+                <button class="gate-show" type="button" data-show="reg-password" aria-pressed="false">Show</button>
+              </div>
+              <p class="gate-error" id="reg-password-error" aria-live="polite"></p>
+            </div>
+            <div class="gate-field">
+              <label for="reg-confirm">Confirm password</label>
+              <div class="gate-pw">
+                <input id="reg-confirm" type="password" autocomplete="new-password" aria-describedby="reg-confirm-error">
+                <button class="gate-show" type="button" data-show="reg-confirm" aria-pressed="false">Show</button>
+              </div>
+              <p class="gate-error" id="reg-confirm-error" aria-live="polite"></p>
+            </div>
+            <p class="gate-hint">Only one administrator account can be registered. Use at least 8 characters for the password.</p>
+            <button class="gate-btn" type="submit">Registered Account</button>
+          </form>
+        </div>
+
+        <!-- Sign in: the starting page after the account is registered -->
+        <div data-gate-step="signin" hidden>
+          <h1 class="gate-title">Sign in</h1>
+          <form data-gate-form novalidate>
+            <div class="gate-field">
+              <label for="gate-email">Email</label>
+              <input id="gate-email" type="text" autocomplete="username" spellcheck="false" aria-describedby="gate-email-error">
+              <p class="gate-error" id="gate-email-error" aria-live="polite"></p>
+            </div>
+            <div class="gate-field">
+              <label for="gate-password">Password</label>
+              <div class="gate-pw">
+                <input id="gate-password" type="password" autocomplete="current-password" aria-describedby="gate-password-error">
+                <button class="gate-show" type="button" data-show="gate-password" aria-pressed="false">Show</button>
+              </div>
+              <p class="gate-error" id="gate-password-error" aria-live="polite"></p>
+            </div>
+            <p class="gate-alert" data-gate-alert role="alert" hidden></p>
+            <button class="gate-btn" type="submit">Continue</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 2: a student account tried to open the admin panel -->
+    <section class="gate-denied" data-gate-view="denied" hidden aria-labelledby="denied-title">
+      <span class="gate-lock" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      </span>
+      <h1 class="gate-denied-title" id="denied-title">403 &middot; Access denied</h1>
+      <p class="gate-denied-text">This account doesn't have administrator access. The attempt has been logged.</p>
+      <button class="gate-link" type="button" data-gate-back>Back to sign in</button>
+    </section>
+
+  </main>
+
+  <script src="admin-data.js?v=28"></script>
+  <script src="admin-login.js?v=28"></script>
+</body>
+</html>

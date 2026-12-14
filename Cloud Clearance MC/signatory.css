@@ -1,0 +1,119 @@
+/* ==========================================================
+   CloudClearance MC - Signatory portals (Treasurer and Dean)
+   The shared layout, cards, tables and buttons come from admin.css.
+   ========================================================== */
+
+.details .details-wide { grid-column: 1 / -1; }
+.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Treasurer: payments table */
+
+.table-treasurer { table-layout: fixed; min-width: 960px; }
+.table-treasurer th, .table-treasurer td { padding-left: 8px; padding-right: 8px; }
+.table-treasurer th:nth-child(1), .table-treasurer td:nth-child(1) { width: 12%; white-space: nowrap; }
+.table-treasurer th:nth-child(2), .table-treasurer td:nth-child(2) { width: 17%; }
+.table-treasurer th:nth-child(3), .table-treasurer td:nth-child(3) { width: 17%; }
+.table-treasurer th:nth-child(4), .table-treasurer td:nth-child(4) { width: 15%; overflow-wrap: anywhere; }
+.table-treasurer th:nth-child(5), .table-treasurer td:nth-child(5) { width: 9%; }
+.table-treasurer th:nth-child(6), .table-treasurer td:nth-child(6) { width: 10%; }
+.table-treasurer th:nth-child(7), .table-treasurer td:nth-child(7) { width: 20%; }
+/* Confirm and Return side by side on one line */
+.table-treasurer .btn-row { flex-wrap: nowrap; gap: 6px; }
+
+/* Dean: clearance table */
+
+.table-dean { table-layout: fixed; min-width: 880px; }
+.table-dean th, .table-dean td { padding-left: 8px; padding-right: 8px; }
+.table-dean th:nth-child(1), .table-dean td:nth-child(1) { width: 17%; }
+.table-dean th:nth-child(2), .table-dean td:nth-child(2) { width: 16%; }
+.table-dean th:nth-child(3), .table-dean td:nth-child(3) { width: 11%; }
+.table-dean th:nth-child(4), .table-dean td:nth-child(4) { width: 11%; white-space: nowrap; }
+.table-dean th:nth-child(5), .table-dean td:nth-child(5) { width: 13%; }
+.table-dean th:nth-child(6), .table-dean td:nth-child(6) { width: 14%; }
+.table-dean th:nth-child(7), .table-dean td:nth-child(7) { width: 18%; }
+
+.badge--waiting { color: #7a5200; background: #fbf0d6; }
+.badge--confirmed, .badge--released { color: #14583a; background: #e1f3ea; }
+.badge--signed { color: #1b4b82; background: #e6eef8; }
+.badge--returned { color: #8f1d17; background: #fbe6e4; }
+
+/* Dean: "add your signature first" message on the dashboard */
+
+.sig-alert {
+  max-width: 1240px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  background: #fff6dc;
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+}
+.sig-alert p { margin: 0; color: var(--ink); }
+
+/* Dean: the signature field in the clearance editor */
+
+.sig-field {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin: 0 0 10px;
+  padding: 14px 16px;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  background: var(--page);
+  border: 2px dashed var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+button.sig-field:hover { border-color: var(--gold); background: #fff6dc; }
+button.sig-field:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.sig-field svg { flex: none; width: 28px; height: 28px; color: var(--gold-dark); }
+.sig-field.is-signed { cursor: default; border-style: solid; border-color: var(--green); background: #eef8f2; }
+.sig-field-img { flex: none; width: 120px; height: 52px; display: grid; place-items: center; }
+.sig-field-img img { max-width: 100%; max-height: 100%; }
+.sig-field-text { display: grid; gap: 2px; font-size: 0.85rem; color: var(--muted); }
+.sig-field-text strong { font-size: 0.95rem; color: var(--ink); }
+
+/* The signature on the clearance preview can be held and dragged */
+
+.cl-sig-img.is-draggable { cursor: grab; outline: 1px dashed transparent; outline-offset: 2px; }
+.cl-sig-img.is-draggable:hover, .cl-sig-img.is-draggable:focus-visible { outline-color: var(--gold); }
+.cl-sig-img.is-dragging { cursor: grabbing; outline-color: var(--gold); }
+
+/* Dean Settings: signature on a checkered background, so the transparent parts show */
+
+.sig-checker {
+  display: grid;
+  place-items: center;
+  min-height: 110px;
+  margin: 0 0 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background-color: #fff;
+  background-image:
+    linear-gradient(45deg, #e9edf3 25%, transparent 25%),
+    linear-gradient(-45deg, #e9edf3 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e9edf3 75%),
+    linear-gradient(-45deg, transparent 75%, #e9edf3 75%);
+  background-size: 18px 18px;
+  background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+}
+.sig-checker img { max-width: 100%; max-height: 140px; }
+.control--file { height: auto; padding: 8px 10px; }
+
+/* Settings: the Remove account card */
+
+.card--danger { border-color: #ecc3bf; }
+.card--danger .card-head h2 { color: var(--red); }
+
+/* Dean: the clearance text editor */
+.check-line { display: flex; align-items: center; gap: 8px; margin: 4px 0 12px; font-size: 0.9rem; }
+.check-line input { width: 18px; height: 18px; }
+[data-slot="cl-text"] .btn-row { margin-bottom: 14px; }
