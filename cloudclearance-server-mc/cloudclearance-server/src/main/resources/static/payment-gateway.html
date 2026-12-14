@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudClearance MC | Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- admin.css gives the shared colors, buttons and fields; gateway.css adds the layout of this page -->
+  <link rel="stylesheet" href="admin.css?v=28">
+  <link rel="stylesheet" href="gateway.css?v=28">
+</head>
+<body class="gateway-body">
+
+  <!--
+    This page stands in for the payment gateway's own checkout page (PayMongo).
+    Later phase: the student is sent to the real checkout page instead, and this file is removed.
+  -->
+  <main class="gateway">
+
+    <header class="gw-head">
+      <div class="app-brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e0a82e"/><path d="M11 21l6 6 12-14" stroke="#0f2742" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <span class="app-name">CloudClearance MC</span>
+          <span class="app-sub">Secure checkout</span>
+        </div>
+      </div>
+      <span class="gw-method" data-slot="method-chip"></span>
+    </header>
+
+    <p class="gw-notice" role="note" data-test-mode hidden>
+      <strong>Test mode.</strong> No real money is moved. This page never asks for your PIN, password or one-time code.
+    </p>
+
+    <!-- Steps on the payment page: Account, Approve, Finish -->
+    <ol class="gw-steps gw-steps--3" data-slot="steps" aria-label="Checkout steps">
+      <li data-step="account"><span>1</span>Account</li>
+      <li data-step="approve"><span>2</span>Approve</li>
+      <li data-step="finish"><span>3</span>Finish</li>
+    </ol>
+
+    <section class="gw-card" data-slot="card" aria-live="polite"></section>
+
+    <p class="gw-foot">In the real system, this page belongs to the payment gateway (PayMongo), which connects to GCash, Maya and Land Bank online banking.</p>
+  </main>
+
+  <script src="admin-data.js?v=28"></script>
+  <script src="gateway-mock.js?v=28"></script>
+  <script src="gateway.js?v=28"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudClearance MC | Returning from payment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css?v=28">
+  <link rel="stylesheet" href="gateway.css?v=28">
+</head>
+<body class="gateway-body">
+
+  <!--
+    The return page. The payment gateway sends the payment tab here when the student finishes.
+    It does NOT read the result from its own address. It only tells the CloudClearance MC tab
+    to check the status, then closes itself.
+  -->
+  <main class="gateway">
+
+    <header class="gw-head">
+      <div class="app-brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e0a82e"/><path d="M11 21l6 6 12-14" stroke="#0f2742" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <span class="app-name">CloudClearance MC</span>
+          <span class="app-sub">Returning from payment</span>
+        </div>
+      </div>
+    </header>
+
+    <p class="gw-notice" role="note" data-test-mode hidden>
+      <strong>Test mode.</strong> No real money is moved.
+    </p>
+
+    <section class="gw-card" data-slot="card" aria-live="polite">
+      <div class="gw-center">
+        <div class="gw-spinner" aria-hidden="true"></div>
+        <h1>Returning to CloudClearance MC</h1>
+        <p class="gw-lead">Please wait while this tab closes.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="admin-data.js?v=28"></script>
+  <script src="gateway-mock.js?v=28"></script>
+  <script src="payment-return.js?v=28"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+spring.application.name=cloudclearance-server
+
+# The pages are opened from this server: http://localhost:8080/frontindex.html
+# Other computers on the same network use this laptop's IP address, for example http://192.168.1.10:8080/frontindex.html
+server.port=8080
+
+# Supabase database (self-hosted with Docker). Port 5432 goes through Supabase's connection pooler,
+# so the username is "postgres." followed by POOLER_TENANT_ID from the .env file (your-tenant-id).
+spring.datasource.url=jdbc:postgresql://localhost:5432/postgres
+spring.datasource.username=postgres.your-tenant-id
+# Paste POSTGRES_PASSWORD from the .env file here (line 30). Never share or upload this file.
+spring.datasource.password=PASTE_POSTGRES_PASSWORD_HERE
+
+# Creates the app_state table on start (see schema.sql)
+spring.sql.init.mode=always

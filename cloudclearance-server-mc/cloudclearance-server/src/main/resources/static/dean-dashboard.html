@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" data-role="dean">
+<head>
+  <meta charset="UTF-8">
+  <!-- Staff page: opens only on the private address (port 8080) -->
+  <script src="staff-only.js?v=28"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>CloudClearance MC | Dean Portal</title>
+  <!-- Without a Dean session in this tab, this goes to the private sign-in page first -->
+  <script src="signatory-guard.js?v=28"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- admin.css holds the shared design (layout, cards, tables, buttons); signatory.css adds the signatory-only parts -->
+  <link rel="stylesheet" href="admin.css?v=28">
+  <link rel="stylesheet" href="signatory.css?v=28">
+</head>
+<body>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="app-header">
+    <div class="app-header-left">
+      <button class="icon-btn" type="button" data-sidebar-toggle aria-label="Show or hide the menu" aria-controls="sidebar" aria-expanded="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="app-brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e0a82e"/><path d="M11 21l6 6 12-14" stroke="#0f2742" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <span class="app-name">CloudClearance MC</span>
+          <span class="app-sub">Dean Portal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="user-chip">
+      <span class="avatar" aria-hidden="true" data-me-initial>D</span>
+      <span class="user-meta">
+        <span class="user-name" data-me-name>Dean</span>
+        <span class="user-dept">College of Computer Studies</span>
+      </span>
+    </div>
+  </header>
+
+  <div class="app-body">
+
+    <!-- ================= LEFT MENU ================= -->
+    <aside class="sidebar" id="sidebar" aria-label="Dean menu">
+      <p class="sidebar-title">Main menu</p>
+      <nav>
+        <ul class="menu">
+          <li>
+            <button class="menu-item is-active" type="button" data-section="dashboard" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span class="menu-label">Dashboard</span>
+            </button>
+          </li>
+          <li>
+            <button class="menu-item" type="button" data-section="clearance">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+              <span class="menu-label">Clearance</span>
+            </button>
+          </li>
+          <li>
+            <button class="menu-item" type="button" data-section="settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+              <span class="menu-label">Settings</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <a class="menu-item logout" href="dean-login.html" data-logout>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+        <span class="menu-label">Logout</span>
+      </a>
+    </aside>
+
+    <!-- ================= MAIN AREA ================= -->
+    <main class="main" id="main">
+
+
+      <!-- Dashboard -->
+      <section class="panel" data-panel="dashboard">
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-sub" data-slot="dash-sub"></p>
+        <div class="sig-alert" data-slot="sig-alert" hidden></div>
+        <div class="stat-grid">
+          <article class="stat"><span class="stat-icon stat-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><p class="stat-label">Waiting for your signature</p><p class="stat-value" data-stat="waiting">&mdash;</p></article>
+          <article class="stat"><span class="stat-icon stat-icon--blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><p class="stat-label">Signed, waiting for release</p><p class="stat-value" data-stat="signed">&mdash;</p></article>
+          <article class="stat"><span class="stat-icon stat-icon--green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span><p class="stat-label">Released to students</p><p class="stat-value" data-stat="released">&mdash;</p></article>
+          <article class="stat"><span class="stat-icon stat-icon--red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg></span><p class="stat-label">Returned requests</p><p class="stat-value" data-stat="returned">&mdash;</p></article>
+        </div>
+        <section class="card">
+          <div class="card-head"><h2>Clearance requests waiting for you</h2><button class="link-btn" type="button" data-go="clearance">Open Clearance</button></div>
+          <div class="table-wrap" data-slot="dash-table"></div>
+        </section>
+      </section>
+
+      <!-- Clearance -->
+      <section class="panel" data-panel="clearance" hidden>
+        <h1 class="page-title">Clearance</h1>
+        <p class="page-sub">Students request clearance after all the settlements of their term are paid and confirmed. Review the request, place your signature on the clearance and sign it. The administrator then releases it to the student.</p>
+
+        <!-- View 1: clearance requests -->
+        <div data-slot="clearance-main">
+          <div class="card">
+            <div class="toolbar">
+              <div class="tabs" role="group" aria-label="Filter by status" data-tabs="clearance">
+                <button class="tab is-active" type="button" data-tab="pending" aria-pressed="true">Waiting</button>
+                <button class="tab" type="button" data-tab="signed" aria-pressed="false">Signed</button>
+                <button class="tab" type="button" data-tab="confirmed" aria-pressed="false">Released</button>
+                <button class="tab" type="button" data-tab="returned" aria-pressed="false">Returned</button>
+                <button class="tab" type="button" data-tab="all" aria-pressed="false">All</button>
+              </div>
+              <label class="sort-label" for="clf-sem">Semester</label>
+              <select class="control" id="clf-sem"></select>
+              <label class="sort-label" for="clf-year">Year level</label>
+              <select class="control" id="clf-year">
+                <option value="">All years</option>
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+              </select>
+              <label class="sr-only" for="cl-search">Search requests</label>
+              <input class="control control--grow" id="cl-search" type="search" placeholder="Search by name or Student ID number">
+            </div>
+            <div class="table-wrap" data-slot="clearance-table"></div>
+          </div>
+        </div>
+
+        <!-- View 2: the Dean reviews, places the signature and signs one clearance -->
+        <div data-slot="clearance-editor" hidden></div>
+      </section>
+
+      <!-- Settings -->
+      <section class="panel" data-panel="settings" hidden>
+        <h1 class="page-title">Settings</h1>
+        <p class="page-sub">Your profile, signature and password as the Dean of the College of Computer Studies.</p>
+
+        <div class="settings-grid">
+          <section class="card">
+            <div class="card-head"><h2>Dean details</h2></div>
+            <dl class="details" data-slot="profile-details"></dl>
+            <p class="hint">These details come from your registration. To change them, remove this account below and register again.</p>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><h2>Signature</h2></div>
+            <p class="hint hint--block">Upload a photo of your handwritten signature. The white background is removed automatically, so only your signature stays. It is placed on student clearances when you sign them.</p>
+            <div data-slot="sig-current"></div>
+            <div class="field">
+              <label for="sig-file">Upload a photo of your signature</label>
+              <input class="control control--file" id="sig-file" type="file" accept="image/*" aria-describedby="sig-file-hint sig-file-error">
+              <p class="hint" id="sig-file-hint">Sign on clean white paper with a black or blue pen, then take a clear photo in good light.</p>
+              <p class="field-error" id="sig-file-error" aria-live="polite"></p>
+            </div>
+            <div data-slot="sig-edit" hidden>
+              <p class="editor-label">Preview with the background removed</p>
+              <div class="sig-checker"><img data-slot="sig-result" alt="Your signature with the background removed"></div>
+              <div class="field">
+                <label for="sig-strength">Background removal</label>
+                <input id="sig-strength" type="range" min="10" max="90" value="45" aria-describedby="sig-strength-hint">
+                <p class="hint" id="sig-strength-hint">Move it to the right if gray spots or shadows remain. Move it to the left if parts of your signature disappear.</p>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-ghost" type="button" data-act="sig-cancel">Cancel</button>
+                <button class="btn btn-gold" type="button" data-act="sig-save">Save signature</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head card-head--stack"><h2>Change password</h2><p class="mini" data-slot="pw-changed"></p></div>
+            <form id="password-form" novalidate>
+              <div class="field">
+                <label for="pw-current">Current password</label>
+                <input class="control" id="pw-current" type="password" autocomplete="current-password" aria-describedby="pw-current-error">
+                <p class="field-error" id="pw-current-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="pw-new">New password</label>
+                <input class="control" id="pw-new" type="password" autocomplete="new-password" aria-describedby="pw-new-error">
+                <p class="field-error" id="pw-new-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="pw-confirm">Confirm new password</label>
+                <input class="control" id="pw-confirm" type="password" autocomplete="new-password" aria-describedby="pw-confirm-error">
+                <p class="field-error" id="pw-confirm-error" aria-live="polite"></p>
+              </div>
+              <button class="btn btn-gold" type="submit">Change password</button>
+            </form>
+          </section>
+
+          <!-- Remove account: for handing the role over to the next Dean -->
+          <section class="card card--danger">
+            <div class="card-head"><h2>Remove account</h2></div>
+            <p class="hint hint--block">Use this when you step down as the Dean, so the next Dean can register. Your account and your saved signature are removed and this page goes back to the Register form. The records you made stay, because they belong to the students and the school: the clearances you signed (with your name and signature) and the students’ clearance history.</p>
+            <button class="btn btn-danger" type="button" data-remove-account>Remove account</button>
+          </section>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="nav-scrim" data-nav-scrim hidden></div>
+
+  <!-- Pop-up window for details and reasons -->
+  <dialog class="modal-dialog" id="modal" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 id="modal-title"></h2>
+      <button class="icon-btn" type="button" data-action="close-modal" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot" id="modal-foot"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="admin-data.js?v=28"></script>
+  <script src="signatory-common.js?v=28"></script>
+  <script src="dean.js?v=28"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+/* ==========================================================
+   CloudClearance MC - Payment checkout page (opens in a new tab)
+   Colors, buttons and fields come from admin.css.
+   ========================================================== */
+
+.gateway-body { min-height: 100vh; padding: 32px 16px; }
+
+.gateway { max-width: 560px; margin: 0 auto; }
+
+.gw-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.gw-method {
+  padding: 4px 14px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+}
+
+.gw-notice {
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: #fff6dc;
+  border-left: 4px solid var(--gold);
+  border-radius: 6px;
+}
+
+/* Step indicator */
+
+.gw-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.gw-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.gw-steps span {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 50%;
+}
+
+.gw-steps li.is-done span { color: var(--ink); background: var(--gold); border-color: var(--gold); }
+.gw-steps li.is-current { color: var(--ink); }
+.gw-steps li.is-current span { color: #fff; background: var(--ink); border-color: var(--ink); }
+
+/* Main card */
+
+.gw-card {
+  padding: 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(15, 39, 66, 0.08);
+}
+
+.gw-card h1 { margin-bottom: 4px; font-family: var(--font-display); font-size: 1.4rem; color: var(--ink); }
+.gw-lead { margin-bottom: 18px; color: var(--muted); }
+
+.gw-rows { margin: 0 0 16px; }
+.gw-rows div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid #eaeff5; }
+.gw-rows dt { color: var(--muted); }
+.gw-rows dd { margin: 0; font-weight: 600; text-align: right; color: var(--ink); }
+
+.gw-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.gw-total span { font-weight: 600; color: var(--muted); }
+.gw-total strong { font-family: var(--font-display); font-size: 1.8rem; color: var(--ink); }
+
+.gw-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+
+.gw-help { margin: 0 0 16px; font-size: 0.9rem; color: var(--muted); }
+
+/* Processing and result */
+
+.gw-center { text-align: center; padding: 12px 0; }
+
+.gw-spinner {
+  width: 44px;
+  height: 44px;
+  margin: 8px auto 16px;
+  border: 4px solid var(--line);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: gw-spin 0.9s linear infinite;
+}
+
+@keyframes gw-spin { to { transform: rotate(360deg); } }
+
+.gw-icon {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  margin: 4px auto 12px;
+  border-radius: 50%;
+}
+
+.gw-icon svg { width: 30px; height: 30px; }
+.gw-icon--ok { color: #fff; background: var(--green); }
+.gw-icon--no { color: #fff; background: var(--red); }
+
+.gw-ref {
+  margin: 14px 0;
+  padding: 14px;
+  background: #e1f3ea;
+  border-radius: 10px;
+}
+
+.gw-ref span { display: block; font-size: 0.85rem; font-weight: 600; color: var(--green); }
+.gw-ref strong { display: block; margin-top: 2px; font-family: var(--font-display); font-size: 1.6rem; letter-spacing: 0.06em; color: var(--ink); word-break: break-all; }
+
+.gw-foot { margin-top: 16px; font-size: 0.82rem; text-align: center; color: var(--muted); }
+
+@media (max-width: 560px) {
+  .gw-steps li { flex-direction: column; text-align: center; font-size: 0.75rem; }
+  .gw-card { padding: 18px; }
+  .gw-actions .btn { flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gw-spinner { animation-duration: 2.5s; }
+}
+/* Checkout: 3 steps and QR code */
+
+.gw-steps--3 { grid-template-columns: repeat(3, 1fr); }
+
+.gw-qr-box { margin: 0 0 16px; padding: 16px; text-align: center; background: var(--page); border-radius: 10px; }
+.gw-qr { display: block; width: 168px; height: 168px; margin: 0 auto 12px; border: 1px solid var(--line); border-radius: 8px; }
+.gw-qr-box p { margin: 0 0 6px; color: var(--ink); }
+
+.gw-actions--center { justify-content: center; }
+.gw-help--center { margin-top: 12px; text-align: center; }
+
+.gw-test {
+  margin-top: 20px;
+  padding: 14px 16px;
+  background: #fff6dc;
+  border: 1.5px dashed var(--gold);
+  border-radius: 10px;
+}
+
+.gw-test h2 { margin: 0 0 4px; font-size: 1rem; color: var(--ink); }
+.gw-test .gw-help { margin-bottom: 10px; }
+.gw-test-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+.gw-events { margin: 0; padding-left: 18px; font-size: 0.88rem; color: var(--ink); }
+.gw-events li + li { margin-top: 4px; }
+
+@media (max-width: 560px) {
+  .gw-test-grid { grid-template-columns: 1fr; }
+}

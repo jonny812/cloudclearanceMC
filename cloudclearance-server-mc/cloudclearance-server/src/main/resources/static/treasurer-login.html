@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-role="treasurer">
+<head>
+  <meta charset="UTF-8">
+  <!-- Staff page: opens only on the private address (port 8080) -->
+  <script src="staff-only.js?v=28"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>CloudClearance MC | Treasurer sign in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin-login.css?v=28">
+</head>
+<body>
+
+  <main class="admin-gate">
+    <section class="gate-card" aria-labelledby="gate-title">
+
+      <!-- Left: restricted area -->
+      <div class="gate-side">
+        <svg class="gate-logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e0a82e"/><path d="M11 21l6 6 12-14" stroke="#0f2742" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="gate-side-title">Treasurer access only</p>
+        <p class="gate-side-sub">Restricted area &middot; Signatory</p>
+        <p class="gate-side-school">CloudClearance MC &middot; College of Computer Studies</p>
+      </div>
+
+      <div class="gate-main">
+        <!-- View 1: register (shown only the first time, before the Treasurer account exists) -->
+        <div data-gate-view="register" hidden>
+          <h1 class="gate-title" id="gate-title">Register your Treasurer account</h1>
+          <form data-register-form novalidate></form>
+        </div>
+
+        <!-- View 2: sign in (the starting page after the account is registered) -->
+        <div data-gate-view="signin" hidden>
+          <h1 class="gate-title">Sign in</h1>
+          <form data-signin-form novalidate></form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="admin-data.js?v=28"></script>
+  <script src="signatory-login.js?v=28"></script>
+</body>
+</html>

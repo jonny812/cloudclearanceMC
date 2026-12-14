@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudClearance MC | Student Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- admin.css holds the shared design (layout, cards, tables, buttons); student.css adds the student-only parts -->
+  <link rel="stylesheet" href="admin.css?v=28">
+  <link rel="stylesheet" href="student.css?v=28">
+</head>
+<body>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="app-header">
+    <div class="app-header-left">
+      <button class="icon-btn" type="button" data-sidebar-toggle aria-label="Show or hide the menu" aria-controls="sidebar" aria-expanded="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="app-brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e0a82e"/><path d="M11 21l6 6 12-14" stroke="#0f2742" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <span class="app-name">CloudClearance MC</span>
+          <span class="app-sub">Student Portal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="user-chip">
+      <span class="avatar" aria-hidden="true" data-me-initial>S</span>
+      <span class="user-meta">
+        <span class="user-name" data-me-name>Student</span>
+        <span class="user-dept" data-me-info>BSCS</span>
+      </span>
+    </div>
+  </header>
+
+  <div class="app-body">
+
+    <!-- ================= LEFT MENU ================= -->
+    <aside class="sidebar" id="sidebar" aria-label="Student menu">
+      <p class="sidebar-title">Main menu</p>
+
+      <nav>
+        <ul class="menu">
+          <li>
+            <button class="menu-item is-active" type="button" data-section="dashboard" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span class="menu-label">Dashboard</span>
+            </button>
+          </li>
+          <li>
+            <button class="menu-item" type="button" data-section="clearance">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+              <span class="menu-label">My Clearance</span>
+            </button>
+          </li>
+          <li>
+            <button class="menu-item" type="button" data-section="payments">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>
+              <span class="menu-label">Payments</span>
+            </button>
+          </li>
+          <li>
+            <button class="menu-item" type="button" data-section="receipts">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg>
+              <span class="menu-label">Receipts</span>
+            </button>
+          </li>
+          <li>
+            <button class="menu-item" type="button" data-section="profile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+              <span class="menu-label">Profile &amp; Settings</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <a class="menu-item logout" href="frontindex.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+        <span class="menu-label">Logout</span>
+      </a>
+    </aside>
+
+    <!-- ================= MAIN AREA ================= -->
+    <main class="main" id="main">
+
+
+      <!-- Dashboard -->
+      <section class="panel" data-panel="dashboard">
+        <h1 class="page-title" data-slot="dash-title">Dashboard</h1>
+        <p class="page-sub" data-slot="dash-sub"></p>
+
+        <!-- Enrollment: shown when the current term is finished -->
+        <div class="enroll-banner" data-slot="enroll-banner" hidden></div>
+
+        <div class="period-note" data-slot="period-note"></div>
+
+        <div class="stat-grid stat-grid--3" data-slot="dash-stats"></div>
+
+        <div class="dash-grid dash-grid--even">
+          <section class="card" aria-labelledby="progress-title">
+            <div class="card-head">
+              <h2 id="progress-title">Clearance progress</h2>
+              <button class="link-btn" type="button" data-go="clearance">Open My Clearance</button>
+            </div>
+            <div data-slot="dash-progress"></div>
+          </section>
+
+          <section class="card dash-fees" aria-labelledby="next-title">
+            <div class="card-head">
+              <h2 id="next-title" data-slot="fees-title">Fee status</h2>
+              <button class="link-btn" type="button" data-go="payments">Open Payments</button>
+            </div>
+            <ul class="fee-status" data-slot="dash-fees"></ul>
+            <div class="dash-next" data-slot="dash-next"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- My Clearance -->
+      <section class="panel" data-panel="clearance" hidden>
+        <h1 class="page-title">My Clearance</h1>
+        <p class="page-sub">Pay all the settlements of your semester, then request your clearance on the date the administrator sets. The Dean signs it, then the administrator releases it to you to view and download. The 2nd sem opens after your 1st sem is finished.</p>
+
+        <!-- Step 1: what is needed, and the Request Clearance button -->
+        <div class="card card--spaced">
+          <div class="card-head">
+            <h2 data-slot="request-title">Request clearance</h2>
+            <button class="btn btn-gold" type="button" data-action="request-clearance" data-slot="request-btn">Request Clearance</button>
+          </div>
+          <ul class="ready-list" data-slot="ready-list"></ul>
+        </div>
+
+        <!-- My settlements: the settlements of the chosen term (1st Year · 1st sem ... 4th Year · 2nd sem).
+             Earlier terms are the student's history; later terms stay locked until the student enrolls. -->
+        <div class="card card--spaced">
+          <div class="card-head">
+            <div>
+              <h2>My settlements</h2>
+              <p class="card-year" data-slot="settlements-year"></p>
+            </div>
+            <div class="sem-pick">
+              <label for="sem-select">Year and semester</label>
+              <select class="control" id="sem-select" data-sem-select></select>
+            </div>
+          </div>
+          <ul class="fee-chips" data-slot="settlements-fees" aria-label="Fee status"></ul>
+          <div class="table-wrap" data-slot="settlements-table"></div>
+        </div>
+
+        <!-- Step 2: my clearance request, with View clearance once it is confirmed -->
+        <div class="card">
+          <div class="card-head"><h2>My clearance requests</h2></div>
+          <div class="table-wrap" data-slot="clearance-table"></div>
+        </div>
+      </section>
+
+      <!-- Payments -->
+      <section class="panel" data-panel="payments" hidden>
+        <h1 class="page-title">Payments</h1>
+        <p class="page-sub">Pay your school fees online with GCash, Maya or Land Bank online banking. After you pay, the administrator confirms your official receipt.</p>
+
+        <div class="card">
+          <div class="card-head"><h2>Make a payment</h2></div>
+
+          <!-- Steps: Review, Method, Processing, Done -->
+          <ol class="pay-steps" aria-label="Payment steps">
+            <li data-pay-dot="review"><span>1</span>Review</li>
+            <li data-pay-dot="method"><span>2</span>Method</li>
+            <li data-pay-dot="processing"><span>3</span>Processing</li>
+            <li data-pay-dot="done"><span>4</span>Done</li>
+          </ol>
+
+          <!-- Step 1: Review the fee -->
+          <div data-pay-step="review">
+            <form id="receipt-form" class="form-grid" novalidate>
+              <div class="field">
+                <label for="receipt-purpose">Fee type</label>
+                <select class="control" id="receipt-purpose" aria-describedby="receipt-purpose-error">
+                  <option value="">Select one</option>
+                  <option>Department fee</option>
+                  <option>Intrams fee</option>
+                  <option>Expo fee</option>
+                  <option>Graduation fee</option>
+                </select>
+                <p class="field-error" id="receipt-purpose-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="receipt-amount">Amount (PHP)</label>
+                <input class="control" id="receipt-amount" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" aria-describedby="receipt-amount-hint receipt-amount-error">
+                <p class="hint" id="receipt-amount-hint">How much you will pay now. It goes to the settlements below, in the order you list them.</p>
+                <p class="field-error" id="receipt-amount-error" aria-live="polite"></p>
+              </div>
+
+              <!-- Shown after a fee type is chosen: the settlements the student pays for this time -->
+              <div class="field field--full pay-items" data-slot="pay-items-box" hidden>
+                <p class="pay-items-label">What are you paying for?</p>
+                <p class="hint" data-slot="pay-items-hint"></p>
+                <div class="pay-items-head" aria-hidden="true"><span>Settlement</span><span></span></div>
+                <div data-slot="pay-items"></div>
+                <datalist id="pay-settlement-list"></datalist>
+                <button class="btn btn-ghost btn-sm" type="button" data-action="pay-add-item" data-slot="pay-add-item">+ Add item</button>
+                <p class="hint" data-slot="pay-items-sum" aria-live="polite"></p>
+                <p class="field-error" id="pay-items-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="receipt-number">Student ID number</label>
+                <input class="control" id="receipt-number" type="text" inputmode="numeric" maxlength="6" placeholder="Example: 260001" autocomplete="off" aria-describedby="receipt-number-error">
+                <p class="field-error" id="receipt-number-error" aria-live="polite"></p>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-gold" type="submit">Continue</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Step 2: Choose how to pay -->
+          <div data-pay-step="method" hidden>
+            <fieldset class="method-list">
+              <legend>Choose how to pay</legend>
+              <div data-slot="method-list"></div>
+              <p class="field-error" id="pay-method-error" aria-live="polite"></p>
+            </fieldset>
+            <div data-slot="pay-summary"></div>
+            <p class="pay-safe" role="note">CloudClearance MC never asks for your PIN, password, one-time code (OTP) or card details. On the payment page, you confirm the payment with the Contact No. saved in your profile.</p>
+            <div class="form-actions">
+              <button class="btn btn-ghost" type="button" data-action="pay-back">Back</button>
+              <button class="btn btn-gold" type="button" data-action="pay-now" data-slot="pay-now">Pay</button>
+            </div>
+          </div>
+
+          <!-- Step 3: Processing (the payment page is open in a new tab) -->
+          <div data-pay-step="processing" data-slot="pay-processing" aria-live="polite" hidden></div>
+
+          <!-- Step 4: Done (paid, failed, cancelled, expired or being checked) -->
+          <div data-pay-step="done" data-slot="pay-result" aria-live="polite" hidden></div>
+        </div>
+      </section>
+
+      <!-- Receipts -->
+      <section class="panel" data-panel="receipts" hidden>
+        <h1 class="page-title">Receipts</h1>
+        <p class="page-sub">Every payment you made and its official receipt. You can view a receipt once the administrator confirms it.</p>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>My receipts</h2>
+            <button class="btn btn-ghost btn-sm" type="button" data-action="payment-summary">Download payment summary</button>
+          </div>
+          <!-- Year and semester: shows only the receipts of one term (history of all 4 years) -->
+          <div class="sem-pick sem-row">
+            <label for="receipts-sem">Year and semester</label>
+            <select class="control" id="receipts-sem" data-receipts-sem></select>
+          </div>
+          <div class="table-wrap" data-slot="receipts-table"></div>
+        </div>
+      </section>
+
+      <!-- Profile & Settings -->
+      <section class="panel" data-panel="profile" hidden>
+        <h1 class="page-title">Profile &amp; Settings</h1>
+        <p class="page-sub">Your student details, Contact No. and password.</p>
+
+        <div class="settings-grid">
+          <section class="card">
+            <div class="card-head"><h2>Student details</h2></div>
+            <dl class="details" data-slot="profile-details"></dl>
+            <p class="hint">Only the Registrar can change your name, Student ID number and year.</p>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><h2>Contact No.</h2></div>
+            <form id="contact-form" novalidate>
+              <div class="field">
+                <label for="stu-contact">Contact No.</label>
+                <input class="control" id="stu-contact" type="tel" inputmode="numeric" maxlength="11" placeholder="09XXXXXXXXX" autocomplete="tel" aria-describedby="stu-contact-hint stu-contact-error">
+                <p class="hint" id="stu-contact-hint">Your own 11-digit mobile number that starts with 09. When you pay, the payment page only accepts this number. Update it here if your SIM card changes.</p>
+                <p class="field-error" id="stu-contact-error" aria-live="polite"></p>
+              </div>
+              <button class="btn btn-gold" type="submit">Save Contact No.</button>
+            </form>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><h2>Change password</h2></div>
+            <form id="password-form" novalidate>
+              <div class="field">
+                <label for="pw-current">Current password</label>
+                <input class="control" id="pw-current" type="password" autocomplete="current-password" aria-describedby="pw-current-error">
+                <p class="field-error" id="pw-current-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="pw-new">New password</label>
+                <input class="control" id="pw-new" type="password" autocomplete="new-password" aria-describedby="pw-new-error">
+                <p class="field-error" id="pw-new-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="pw-confirm">Confirm new password</label>
+                <input class="control" id="pw-confirm" type="password" autocomplete="new-password" aria-describedby="pw-confirm-error">
+                <p class="field-error" id="pw-confirm-error" aria-live="polite"></p>
+              </div>
+              <button class="btn btn-gold" type="submit">Change password</button>
+            </form>
+          </section>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="nav-scrim" data-nav-scrim hidden></div>
+
+  <!-- Pop-up window -->
+  <dialog class="modal-dialog" id="modal" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 id="modal-title"></h2>
+      <button class="icon-btn" type="button" data-action="close-modal" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot" id="modal-foot"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="admin-data.js?v=28"></script>
+  <script src="gateway-mock.js?v=28"></script>
+  <script src="student.js?v=28"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-role="treasurer">
+<head>
+  <meta charset="UTF-8">
+  <!-- Staff page: opens only on the private address (port 8080) -->
+  <script src="staff-only.js?v=28"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>CloudClearance MC | Treasurer Portal</title>
+  <!-- Without a Treasurer session in this tab, this goes to the private sign-in page first -->
+  <script src="signatory-guard.js?v=28"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- admin.css holds the shared design (layout, cards, tables, buttons); signatory.css adds the signatory-only parts -->
+  <link rel="stylesheet" href="admin.css?v=28">
+  <link rel="stylesheet" href="signatory.css?v=28">
+</head>
+<body>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="app-header">
+    <div class="app-header-left">
+      <button class="icon-btn" type="button" data-sidebar-toggle aria-label="Show or hide the menu" aria-controls="sidebar" aria-expanded="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="app-brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e0a82e"/><path d="M11 21l6 6 12-14" stroke="#0f2742" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <span class="app-name">CloudClearance MC</span>
+          <span class="app-sub">Treasurer Portal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="user-chip">
+      <span class="avatar" aria-hidden="true" data-me-initial>T</span>
+      <span class="user-meta">
+        <span class="user-name" data-me-name>Treasurer</span>
+        <span class="user-dept">CCS Student Council</span>
+      </span>
+    </div>
+  </header>
+
+  <div class="app-body">
+
+    <!-- ================= LEFT MENU ================= -->
+    <aside class="sidebar" id="sidebar" aria-label="Treasurer menu">
+      <p class="sidebar-title">Main menu</p>
+      <nav>
+        <ul class="menu">
+          <li>
+            <button class="menu-item is-active" type="button" data-section="dashboard" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span class="menu-label">Dashboard</span>
+            </button>
+          </li>
+          <li>
+            <button class="menu-item" type="button" data-section="payments">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg>
+              <span class="menu-label">Payments</span>
+            </button>
+          </li>
+          <li>
+            <button class="menu-item" type="button" data-section="settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+              <span class="menu-label">Settings</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <a class="menu-item logout" href="treasurer-login.html" data-logout>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+        <span class="menu-label">Logout</span>
+      </a>
+    </aside>
+
+    <!-- ================= MAIN AREA ================= -->
+    <main class="main" id="main">
+
+
+      <!-- Dashboard -->
+      <section class="panel" data-panel="dashboard">
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-sub" data-slot="dash-sub"></p>
+        <div class="stat-grid">
+          <article class="stat"><span class="stat-icon stat-icon--gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><p class="stat-label">Waiting for confirmation</p><p class="stat-value" data-stat="waiting">&mdash;</p></article>
+          <article class="stat"><span class="stat-icon stat-icon--green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span><p class="stat-label">Confirmed payments</p><p class="stat-value" data-stat="confirmed">&mdash;</p></article>
+          <article class="stat"><span class="stat-icon stat-icon--blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V4h6a4 4 0 0 1 0 8H7"/><path d="M4 8h14M4 11h14"/></svg></span><p class="stat-label">Total confirmed</p><p class="stat-value" data-stat="total">&mdash;</p></article>
+          <article class="stat"><span class="stat-icon stat-icon--red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg></span><p class="stat-label">Returned payments</p><p class="stat-value" data-stat="returned">&mdash;</p></article>
+        </div>
+        <section class="card">
+          <div class="card-head"><h2>Payments waiting for you</h2><button class="link-btn" type="button" data-go="payments">Open Payments</button></div>
+          <div class="table-wrap" data-slot="dash-table"></div>
+        </section>
+      </section>
+
+      <!-- Payments -->
+      <section class="panel" data-panel="payments" hidden>
+        <h1 class="page-title">Payments</h1>
+        <p class="page-sub">Check each student's payment for the settlements. Confirm it when it is correct, or return it with a reason. Confirmed payments go to the administrator for the final confirmation, then count toward the student&rsquo;s settlements.</p>
+        <div class="card">
+          <div class="toolbar">
+            <div class="tabs" role="group" aria-label="Filter by status" data-tabs="payments">
+              <button class="tab is-active" type="button" data-tab="waiting" aria-pressed="true">Waiting</button>
+              <button class="tab" type="button" data-tab="confirmed" aria-pressed="false">Confirmed</button>
+              <button class="tab" type="button" data-tab="returned" aria-pressed="false">Returned</button>
+              <button class="tab" type="button" data-tab="all" aria-pressed="false">All</button>
+            </div>
+            <label class="sort-label" for="pay-sem">Semester</label>
+            <select class="control" id="pay-sem"></select>
+            <label class="sort-label" for="pay-year">Year level</label>
+            <select class="control" id="pay-year">
+              <option value="">All years</option>
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>4th Year</option>
+            </select>
+            <label class="sr-only" for="pay-search">Search payments</label>
+            <input class="control control--grow" id="pay-search" type="search" placeholder="Search by name, Student ID number or reference no.">
+          </div>
+          <div class="table-wrap" data-slot="pay-table"></div>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section class="panel" data-panel="settings" hidden>
+        <h1 class="page-title">Settings</h1>
+        <p class="page-sub">Your profile and password as the CCS Student Council Treasurer.</p>
+
+        <div class="settings-grid">
+          <section class="card">
+            <div class="card-head"><h2>Treasurer details</h2></div>
+            <dl class="details" data-slot="profile-details"></dl>
+            <p class="hint">These details come from your registration. To change them, remove this account below and register again.</p>
+          </section>
+
+          <section class="card">
+            <div class="card-head card-head--stack"><h2>Change password</h2><p class="mini" data-slot="pw-changed"></p></div>
+            <form id="password-form" novalidate>
+              <div class="field">
+                <label for="pw-current">Current password</label>
+                <input class="control" id="pw-current" type="password" autocomplete="current-password" aria-describedby="pw-current-error">
+                <p class="field-error" id="pw-current-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="pw-new">New password</label>
+                <input class="control" id="pw-new" type="password" autocomplete="new-password" aria-describedby="pw-new-error">
+                <p class="field-error" id="pw-new-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="pw-confirm">Confirm new password</label>
+                <input class="control" id="pw-confirm" type="password" autocomplete="new-password" aria-describedby="pw-confirm-error">
+                <p class="field-error" id="pw-confirm-error" aria-live="polite"></p>
+              </div>
+              <button class="btn btn-gold" type="submit">Change password</button>
+            </form>
+          </section>
+
+          <!-- Remove account: for handing the role over to the next Treasurer -->
+          <section class="card card--danger">
+            <div class="card-head"><h2>Remove account</h2></div>
+            <p class="hint hint--block">Use this when you step down as the Treasurer, so the next Treasurer can register. Your account is removed and this page goes back to the Register form. The records you made stay, because they belong to the students and the school: the payments you confirmed, the official receipts and the students’ settlements.</p>
+            <button class="btn btn-danger" type="button" data-remove-account>Remove account</button>
+          </section>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="nav-scrim" data-nav-scrim hidden></div>
+
+  <!-- Pop-up window for details and reasons -->
+  <dialog class="modal-dialog" id="modal" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 id="modal-title"></h2>
+      <button class="icon-btn" type="button" data-action="close-modal" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot" id="modal-foot"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="admin-data.js?v=28"></script>
+  <script src="signatory-common.js?v=28"></script>
+  <script src="treasurer.js?v=28"></script>
+</body>
+</html>
