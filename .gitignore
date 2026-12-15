@@ -1,0 +1,11 @@
+# Never upload the real database settings (they hold the password)
+application.properties
+.env
+
+# Build output and editor files
+target/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
